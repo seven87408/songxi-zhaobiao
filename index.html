@@ -57,7 +57,6 @@ td:first-child{text-align:center;color:#9aa9b9;font-weight:600}
 .source-tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:4px;white-space:nowrap}
 .s-fjzfcg{background:rgba(24,144,255,0.1);color:#2c6cb0;border:1px solid rgba(24,144,255,0.2)}
 .s-ccgp{background:rgba(82,196,26,0.1);color:#52c41a;border:1px solid rgba(82,196,26,0.2)}
-.s-zgzb{background:rgba(114,46,209,0.08);color:#531dab;border:1px solid rgba(114,46,209,0.15)}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:4px;white-space:nowrap}
 .tag-tender{background:rgba(24,144,255,0.1);color:#1890ff;border:1px solid rgba(24,144,255,0.2)}
 .tag-win{background:rgba(82,196,26,0.1);color:#389e0d;border:1px solid rgba(82,196,26,0.2)}
@@ -100,23 +99,36 @@ td:first-child{text-align:center;color:#9aa9b9;font-weight:600}
 </head>
 <body>
 <div class="container">
+
 <div class="header">
 <h1>松溪县招中标信息汇总</h1>
-<div class="date-range">2026年8月17日 - 2026年8月24日</div>
-<div class="subtitle">数据来源：福建省政府采购网 · 中国政府采购网 · 千里马招标网 · 中国招标网 · 工采通 · 中国招标投标公共服务平台</div>
+<div class="date-range">2026年08月17日 - 2026年08月25日</div>
+<div class="subtitle">数据来源：福建省政府采购网（南平公资中心）·中国政府采购网·千里马招标网·中国招标网·工采通·中国招标投标公共服务平台</div>
 <div class="meta-row">
 <span><span class="dot"></span>更新日期：2026-08-25 12:11</span>
-<span><span class="dot"></span>区域：福建省南平市松溪县</span>
-<span><span class="dot"></span>覆盖平台：6大招标平台</span>
-<span><span class="dot"></span>采集频率：每日10/12/16/18点</span>
+<span><span class="dot"></span>区域：松溪县</span>
+<span><span class="dot"></span>覆盖平台：6大平台</span>
+<span><span class="dot"></span>采集时间：每日10/12/16/18点</span>
 </div>
 </div>
 
 <div class="stats-bar">
-<div class="stat-card s-total" onclick="filterStat('all')"><div class="stat-num">19</div><div class="stat-label">项目总数</div></div>
-<div class="stat-card s-tender" onclick="filterStat('tender')"><div class="stat-num">3</div><div class="stat-label">招标公告</div></div>
-<div class="stat-card s-win" onclick="filterStat('win')"><div class="stat-num">11</div><div class="stat-label">中标结果</div></div>
-<div class="stat-card s-other" onclick="filterStat('other')"><div class="stat-num">5</div><div class="stat-label">其他公告</div></div>
+<div class="stat-card s-total" onclick="filterStat('all')">
+<div class="stat-num">26</div>
+<div class="stat-label">项目总数</div>
+</div>
+<div class="stat-card s-tender" onclick="filterStat('tender')">
+<div class="stat-num">5</div>
+<div class="stat-label">招标公告</div>
+</div>
+<div class="stat-card s-win" onclick="filterStat('win')">
+<div class="stat-num">15</div>
+<div class="stat-label">中标结果</div>
+</div>
+<div class="stat-card s-other" onclick="filterStat('other')">
+<div class="stat-num">6</div>
+<div class="stat-label">其他公告</div>
+</div>
 </div>
 
 <div class="hint-box">
@@ -129,321 +141,356 @@ td:first-child{text-align:center;color:#9aa9b9;font-weight:600}
 <div class="area-tab" onclick="switchArea('lastweek',event)">上周</div>
 </div>
 
-<!-- Area: 全部数据 -->
-<div id="area-all" class="data-section">
+<!-- ============ 全部数据 ============ -->
+<div class="data-section" id="area-all">
 <div class="section-header">
-<span class="section-title">全部数据 <span class="badge">19</span></span>
+<div class="section-title">全部数据 <span class="badge">26</span></div>
 </div>
 <div class="sub-tabs" id="subtabs-all">
-<div class="sub-tab active" onclick="switchSubTab('all','all',event)">全部项目 <span class="tab-count">19</span></div>
-<div class="sub-tab" onclick="switchSubTab('all','tender',event)">招标公告 <span class="tab-count">3</span></div>
-<div class="sub-tab" onclick="switchSubTab('all','win',event)">中标结果 <span class="tab-count">11</span></div>
-<div class="sub-tab" onclick="switchSubTab('all','other',event)">其他公告 <span class="tab-count">5</span></div>
+<div class="sub-tab active" onclick="switchSubTab('all','all',event)">全部项目 <span class="tab-count">26</span></div>
+<div class="sub-tab" onclick="switchSubTab('all','tender',event)">招标公告 <span class="tab-count">5</span></div>
+<div class="sub-tab" onclick="switchSubTab('all','win',event)">中标结果 <span class="tab-count">15</span></div>
+<div class="sub-tab" onclick="switchSubTab('all','other',event)">其他公告 <span class="tab-count">6</span></div>
 </div>
 
-<!-- Sub: 全部项目 -->
-<div id="all-all" class="table-wrap">
+<div class="table-wrap" id="all-all">
 <table>
 <thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>招标人</th><th>中标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
 <tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260824/792b8f55-a1fe-4435-aeb6-520212c59527.html" target="_blank">2026年松溪县农村供水保障工程--茶平乡中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建利洋建设有限公司</td><td class="money">146.54万元</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013007/20260824/96e9c8e1-2a07-44b8-ad9c-cfb0094541f2.html" target="_blank">茶平中心小学功能室及环形跑道等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>茶平中心小学</td><td>—</td><td>—</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260821/becad0f8-3448-4cc4-875c-ea0a9d563092.html" target="_blank">松溪县第三中学学生宿舍楼改造项目投标邀请书</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">邀请招标</span></td><td>松溪县第三中学</td><td>—</td><td class="money">109.39万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260821/ad227c1c-13fb-46bf-9f33-52886dece5ae.html" target="_blank">高屯自然村道路改造及林屯村基础设施提升工程中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县郑墩镇林屯村民委员会</td><td class="bidder">福建晋恒建设工程有限公司</td><td class="money">63.64万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260821/FJS-2001553202608218116638.html" target="_blank">松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">竞争性磋商</span></td><td>松溪县自然资源局</td><td class="bidder">福建省闽北地质工程勘察院</td><td class="money">79.80万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>6</td><td class="project-name"><a href="https://www.chinabidding.cn/zbgs/U-vzlDIha.html" target="_blank">中国人民政治协商会议福建省松溪县委员会办公室空调机直接选定采购合同</a></td><td><span class="tag tag-contract">合同公告</span></td><td>松溪县政协委员会办公室</td><td>—</td><td>—</td><td>2026-08-21</td><td><span class="source-tag s-zgzb">中国招标网</span></td></tr>
-<tr><td>7</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260820/08668038-9706-49da-97d8-9c33fbc76535.html" target="_blank">2026年松溪县农村供水保障工程(旧县乡)施工投标邀请书</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">邀请招标</span></td><td>松溪县旧县乡人民政府</td><td>—</td><td class="money">167.19万元</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>8</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013007/20260820/49e7d72c-a297-4408-a406-245956e527b3.html" target="_blank">溪东中学运动场及宿舍楼等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>溪东中学</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>9</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013007/20260820/286f677d-ed85-45d5-bb44-45be402b89d3.html" target="_blank">渭田中学卫生间改造及新建南大门等工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>渭田中学</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>10</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260820/11ab3d5b-bf91-4e3c-a669-948a03b51b12.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）流标公告</a></td><td><span class="tag tag-other">流标公告</span></td><td>松溪县供销社资产经营管理中心</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>11</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/15f1c561-ca31-4a28-8c99-4e299412ec24.html" target="_blank">松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">公开招标</span></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">福建鑫楷鼎建设工程有限公司</td><td class="money">1270.63万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>12</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/0c08f66d-4a48-4ab9-bdf1-aa07213bf850.html" target="_blank">松溪县老旧小区二期改造及配套基础设施提升工程--古城路片区环卫设施提升工程中标结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">公开招标</span></td><td>松溪县住房和城乡建设局</td><td class="bidder">福建省湛盛建设工程有限公司</td><td class="money">36.18万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>13</td><td class="project-name"><a href="https://ggzy.np.gov.cn/npztb/qyzbxx/013004/20260818/bb5a278f-e471-41a3-824c-3d405c256512.html" target="_blank">松溪县三和循环经济产业园标准化厂房和基础设施提升项目—开闭所及高压室配电业扩工程中标候选人公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>国网福建省电力有限公司松溪县供电公司</td><td class="bidder">福建省南平闽延电力建设有限公司</td><td class="money">167.64万元</td><td>2026-08-18</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>14</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260817/3e213e6e-5e1d-43d2-bcc4-779f64da0b9e.html" target="_blank">松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">公开采购</span></td><td>松溪县城市建设综合开发公司</td><td>—</td><td class="money">72.41万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>15</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/d7da564b-53b4-448b-a392-22e0b4e60279.html" target="_blank">茶平乡惠民公共空间改造提升工程中标公示</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">邀请招标</span></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建省政东建设有限公司</td><td class="money">175.92万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>16</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/1d66a456-b8a5-47c4-8c12-db2995134209.html" target="_blank">松溪县红旗街片区棚户区改造项目—A、B地块（B地块）设计方案优化服务采购中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设发展有限公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">72.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>17</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/b478a3f2-273c-4107-99b4-8449d084e882.html" target="_blank">松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设综合开发公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">42.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>18</td><td class="project-name"><a href="https://songxixian.okcis.cn/drww20260817164009098826.html" target="_blank">松溪县医院血透耗材及服务采购项目中标公告</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县医院</td><td class="bidder">详情见原文</td><td class="money">下浮率20%</td><td>2026-08-17</td><td><span class="source-tag s-zgzb">中国招标网</span></td></tr>
-<tr><td>19</td><td class="project-name"><a href="https://songxixian.okcis.cn/drww20260817173602453586.html" target="_blank">松溪县城区单元控制性详细规划原民政局及周边地块调整动态维护</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县</td><td class="bidder">详情见原文</td><td>—</td><td>2026-08-17</td><td><span class="source-tag s-zgzb">中国招标网</span></td></tr>
+<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260825/fa9d5ae7-434b-4dad-b27b-cc4644426928.html" target="_blank">松溪县三和园C区（启步区）工业污水处理厂项目区域减排方案编制服务</a></td><td><span class="tag tag-tender">招标公告</span></td><td>福建松溪开发区经营管理有限公司</td><td>—</td><td class="money">最高限价21万元</td><td>2026-08-25</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260824/792b8f55-a1fe-4435-aeb6-520212c59527.html" target="_blank">2026年松溪县农村供水保障工程--茶平乡中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建利洋建设有限公司</td><td class="money">146.54万元</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012004/20260824/5402b1a3-3fb2-48f7-92e4-65e2ab96b4de.html" target="_blank">县城投运营公司国有资产沿街店面招租中标结果公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">杜林、李胜珍、邱婷、张建</td><td class="money">48.55万元/年</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260824/96e9c8e1-2a07-44b8-ad9c-cfb0094541f2.html" target="_blank">茶平中心小学功能室及环形跑道等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平中心小学</td><td>—</td><td>—</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260821/becad0f8-3448-4cc4-875c-ea0a9d563092.html" target="_blank">松溪县第三中学学生宿舍楼改造项目投标邀请书</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">邀请招标</span></td><td>松溪县第三中学</td><td>—</td><td class="money">控制价109.39万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>6</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260821/ad227c1c-13fb-46bf-9f33-52886dece5ae.html" target="_blank">高屯自然村道路改造及林屯村基础设施提升工程中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县郑墩镇林屯村民委员会</td><td class="bidder">福建晋恒建设工程有限公司</td><td class="money">63.64万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>7</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260821/FJS-2001553202608218116638.html" target="_blank">松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">竞争性磋商</span></td><td>松溪县自然资源局</td><td class="bidder">福建省闽北地质工程勘察院</td><td class="money">79.80万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>8</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260820/08668038-9706-49da-97d8-9c33fbc76535.html" target="_blank">2026年松溪县农村供水保障工程 (旧县乡) 施工投标邀请书</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">邀请招标</span></td><td>松溪县旧县乡人民政府</td><td>—</td><td class="money">控制价167.19万元</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>9</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/49e7d72c-a297-4408-a406-245956e527b3.html" target="_blank">溪东中学运动场及宿舍楼等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县溪东中学</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>10</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/286f677d-ed85-45d5-bb44-45be402b89d3.html" target="_blank">渭田中学卫生间改造及新建南大门等工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县渭田中学</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>11</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/15f1c561-ca31-4a28-8c99-4e299412ec24.html" target="_blank">松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">福建鑫楷鼎建设工程有限公司</td><td class="money">1270.63万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>12</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/0c08f66d-4a48-4ab9-bdf1-aa07213bf850.html" target="_blank">松溪县老旧小区二期改造及配套基础设施提升工程--古城路片区环卫设施提升工程中标结果公告</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县住房和城乡建设局</td><td class="bidder">福建省湛盛建设工程有限公司</td><td class="money">36.18万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>13</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260820/11ab3d5b-bf91-4e3c-a669-948a03b51b12.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）流标公告</a></td><td><span class="tag tag-other">其他公告</span></td><td>松溪县供销社资产经营管理中心</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>14</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260814/e129b897-281c-497b-bfa1-3cac47858b4e.html" target="_blank">县城投运营公司国有资产沿街店面招租招标公告</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">招租</span></td><td>松溪县城市资产投资运营有限公司</td><td>—</td><td>—</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>15</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/d7da564b-53b4-448b-a392-22e0b4e60279.html" target="_blank">茶平乡惠民公共空间改造提升工程中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建省政东建设有限公司</td><td class="money">175.92万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>16</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/1d66a456-b8a5-47c4-8c12-db2995134209.html" target="_blank">松溪县红旗街片区棚户区改造项目—A、B地块（B地块）设计方案优化服务采购中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设发展有限公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">72.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>17</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/b478a3f2-273c-4107-99b4-8449d084e882.html" target="_blank">松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设综合开发公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">42.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>18</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260817/3e213e6e-5e1d-43d2-bcc4-779f64da0b9e.html" target="_blank">松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</a></td><td><span class="tag tag-tender">招标公告</span></td><td>松溪县城市建设综合开发公司</td><td>—</td><td class="money">最高限价72.41万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>19</td><td class="project-name"><a href="https://ggzy.np.gov.cn/npztb/qyzbxx/013004/20260818/bb5a278f-e471-41a3-824c-3d405c256512.html" target="_blank">松溪县三和循环经济产业园标准化厂房和基础设施提升项目—开闭所及高压室配电业扩工程中标候选人公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>国网福建省电力有限公司松溪县供电公司</td><td class="bidder">福建省南平闽延电力建设有限公司</td><td class="money">167.64万元</td><td>2026-08-18</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>20</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608147079991.html" target="_blank">松溪一中设施设备采购（实验室设备更新、班班通及课桌椅等）结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">询价</span></td><td>福建省松溪第一中学</td><td class="bidder">福州亨程鑫悦电子工程有限公司</td><td class="money">107.74万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>21</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608140672253.html" target="_blank">松溪一中设施设备采购（小型报告厅设备）结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">询价</span></td><td>福建省松溪第一中学</td><td class="bidder">南平市文野传媒有限公司</td><td class="money">68.61万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>22</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260814/f25de70b-d346-4d2b-b138-bfbc3338f61b.html" target="_blank">松溪县旧县乡下塅村农产品加工展销及电商融合项目中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>福建省松溪县旧县乡下塅村民委员会</td><td class="bidder">福建永向建设发展有限公司</td><td class="money">144.56万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>23</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260811/f2295b5e-1dcb-4a85-83b1-e5d283eb002b.html" target="_blank">松溪县郑墩镇张屯村际下岩角垅机耕路硬化项目（二次）合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县郑墩镇张屯村民委员会</td><td>—</td><td>—</td><td>2026-08-11</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>24</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260807/2d566e3d-8cc6-442b-8692-7c31e8a49f79.html" target="_blank">南平市松溪县"百年蔗"生态产品园区公共服务设施建设项目——一期—1#、4#监理（重新发布）中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设发展有限公司</td><td class="bidder">福建兴昌达建设有限公司</td><td class="money">12.40万元</td><td>2026-08-07</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>25</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260811/d92e103a-5f70-4793-86f4-0f7f148e7a03.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）招标公告</a></td><td><span class="tag tag-other">其他公告</span></td><td>松溪县供销社资产经营管理中心</td><td>—</td><td>—</td><td>2026-08-11</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>26</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260803/2cbcab5f-9778-4280-821a-58342c137e92.html" target="_blank">松溪县茶平供销社改造提升项目合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平供销社</td><td>—</td><td>—</td><td>2026-08-03</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
 </tbody>
 </table>
 </div>
 
-<!-- Sub: 招标公告 -->
-<div id="all-tender" class="table-wrap hidden">
+<div class="table-wrap hidden" id="all-tender">
 <table>
 <thead><tr><th>#</th><th>项目名称</th><th>招标方式</th><th>招标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
 <tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260821/becad0f8-3448-4cc4-875c-ea0a9d563092.html" target="_blank">松溪县第三中学学生宿舍楼改造项目投标邀请书</a></td><td>邀请招标</td><td>松溪县第三中学</td><td class="money">109.39万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260820/08668038-9706-49da-97d8-9c33fbc76535.html" target="_blank">2026年松溪县农村供水保障工程(旧县乡)施工投标邀请书</a></td><td>邀请招标</td><td>松溪县旧县乡人民政府</td><td class="money">167.19万元</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260817/3e213e6e-5e1d-43d2-bcc4-779f64da0b9e.html" target="_blank">松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</a></td><td>公开采购</td><td>松溪县城市建设综合开发公司</td><td class="money">72.41万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
+<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260825/fa9d5ae7-434b-4dad-b27b-cc4644426928.html" target="_blank">松溪县三和园C区（启步区）工业污水处理厂项目区域减排方案编制服务</a></td><td>公开采购</td><td>福建松溪开发区经营管理有限公司</td><td class="money">最高限价21万元</td><td>2026-08-25</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260821/becad0f8-3448-4cc4-875c-ea0a9d563092.html" target="_blank">松溪县第三中学学生宿舍楼改造项目投标邀请书</a></td><td>邀请招标</td><td>松溪县第三中学</td><td class="money">控制价109.39万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260820/08668038-9706-49da-97d8-9c33fbc76535.html" target="_blank">2026年松溪县农村供水保障工程 (旧县乡) 施工投标邀请书</a></td><td>邀请招标</td><td>松溪县旧县乡人民政府</td><td class="money">控制价167.19万元</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260817/3e213e6e-5e1d-43d2-bcc4-779f64da0b9e.html" target="_blank">松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</a></td><td>公开采购</td><td>松溪县城市建设综合开发公司</td><td class="money">最高限价72.41万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260814/e129b897-281c-497b-bfa1-3cac47858b4e.html" target="_blank">县城投运营公司国有资产沿街店面招租招标公告</a></td><td>公开招租</td><td>松溪县城市资产投资运营有限公司</td><td>—</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
 </tbody>
 </table>
 </div>
 
-<!-- Sub: 中标结果 -->
-<div id="all-win" class="table-wrap hidden">
+<div class="table-wrap hidden" id="all-win">
 <table>
 <thead><tr><th>#</th><th>项目名称</th><th>招标人</th><th>中标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
 <tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260824/792b8f55-a1fe-4435-aeb6-520212c59527.html" target="_blank">2026年松溪县农村供水保障工程--茶平乡中标公示</a></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建利洋建设有限公司</td><td class="money">146.54万元</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260821/ad227c1c-13fb-46bf-9f33-52886dece5ae.html" target="_blank">高屯自然村道路改造及林屯村基础设施提升工程中标公示</a></td><td>松溪县郑墩镇林屯村民委员会</td><td class="bidder">福建晋恒建设工程有限公司</td><td class="money">63.64万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260821/FJS-2001553202608218116638.html" target="_blank">松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</a></td><td>松溪县自然资源局</td><td class="bidder">福建省闽北地质工程勘察院</td><td class="money">79.80万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/15f1c561-ca31-4a28-8c99-4e299412ec24.html" target="_blank">松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</a></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">福建鑫楷鼎建设工程有限公司</td><td class="money">1270.63万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/0c08f66d-4a48-4ab9-bdf1-aa07213bf850.html" target="_blank">松溪县老旧小区二期改造及配套基础设施提升工程--古城路片区环卫设施提升工程中标结果公告</a></td><td>松溪县住房和城乡建设局</td><td class="bidder">福建省湛盛建设工程有限公司</td><td class="money">36.18万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>6</td><td class="project-name"><a href="https://ggzy.np.gov.cn/npztb/qyzbxx/013004/20260818/bb5a278f-e471-41a3-824c-3d405c256512.html" target="_blank">松溪县三和循环经济产业园标准化厂房和基础设施提升项目—开闭所及高压室配电业扩工程中标候选人公示</a></td><td>国网福建省电力有限公司松溪县供电公司</td><td class="bidder">福建省南平闽延电力建设有限公司</td><td class="money">167.64万元</td><td>2026-08-18</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>7</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/d7da564b-53b4-448b-a392-22e0b4e60279.html" target="_blank">茶平乡惠民公共空间改造提升工程中标公示</a></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建省政东建设有限公司</td><td class="money">175.92万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>8</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/1d66a456-b8a5-47c4-8c12-db2995134209.html" target="_blank">松溪县红旗街片区棚户区改造项目—A、B地块（B地块）设计方案优化服务采购中标公示</a></td><td>松溪县城市建设发展有限公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">72.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>9</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/b478a3f2-273c-4107-99b4-8449d084e882.html" target="_blank">松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</a></td><td>松溪县城市建设综合开发公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">42.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>10</td><td class="project-name"><a href="https://songxixian.okcis.cn/drww20260817164009098826.html" target="_blank">松溪县医院血透耗材及服务采购项目中标公告</a></td><td>松溪县医院</td><td class="bidder">详情见原文</td><td class="money">下浮率20%</td><td>2026-08-17</td><td><span class="source-tag s-zgzb">中国招标网</span></td></tr>
-<tr><td>11</td><td class="project-name"><a href="https://songxixian.okcis.cn/drww20260817173602453586.html" target="_blank">松溪县城区单元控制性详细规划原民政局及周边地块调整动态维护</a></td><td>松溪县</td><td class="bidder">详情见原文</td><td>—</td><td>2026-08-17</td><td><span class="source-tag s-zgzb">中国招标网</span></td></tr>
+<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260824/792b8f55-a1fe-4435-aeb6-520212c59527.html" target="_blank">2026年松溪县农村供水保障工程--茶平乡中标公示</a></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建利洋建设有限公司</td><td class="money">146.54万元</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012004/20260824/5402b1a3-3fb2-48f7-92e4-65e2ab96b4de.html" target="_blank">县城投运营公司国有资产沿街店面招租中标结果公示</a></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">杜林、李胜珍、邱婷、张建</td><td class="money">48.55万元/年</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260821/ad227c1c-13fb-46bf-9f33-52886dece5ae.html" target="_blank">高屯自然村道路改造及林屯村基础设施提升工程中标公示</a></td><td>松溪县郑墩镇林屯村民委员会</td><td class="bidder">福建晋恒建设工程有限公司</td><td class="money">63.64万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260821/FJS-2001553202608218116638.html" target="_blank">松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</a></td><td>松溪县自然资源局</td><td class="bidder">福建省闽北地质工程勘察院</td><td class="money">79.80万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/15f1c561-ca31-4a28-8c99-4e299412ec24.html" target="_blank">松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</a></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">福建鑫楷鼎建设工程有限公司</td><td class="money">1270.63万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>6</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/0c08f66d-4a48-4ab9-bdf1-aa07213bf850.html" target="_blank">松溪县老旧小区二期改造及配套基础设施提升工程--古城路片区环卫设施提升工程中标结果公告</a></td><td>松溪县住房和城乡建设局</td><td class="bidder">福建省湛盛建设工程有限公司</td><td class="money">36.18万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>7</td><td class="project-name"><a href="https://ggzy.np.gov.cn/npztb/qyzbxx/013004/20260818/bb5a278f-e471-41a3-824c-3d405c256512.html" target="_blank">松溪县三和循环经济产业园标准化厂房和基础设施提升项目—开闭所及高压室配电业扩工程中标候选人公示</a></td><td>国网福建省电力有限公司松溪县供电公司</td><td class="bidder">福建省南平闽延电力建设有限公司</td><td class="money">167.64万元</td><td>2026-08-18</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>8</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/d7da564b-53b4-448b-a392-22e0b4e60279.html" target="_blank">茶平乡惠民公共空间改造提升工程中标公示</a></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建省政东建设有限公司</td><td class="money">175.92万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>9</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/1d66a456-b8a5-47c4-8c12-db2995134209.html" target="_blank">松溪县红旗街片区棚户区改造项目—A、B地块（B地块）设计方案优化服务采购中标公示</a></td><td>松溪县城市建设发展有限公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">72.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>10</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/b478a3f2-273c-4107-99b4-8449d084e882.html" target="_blank">松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</a></td><td>松溪县城市建设综合开发公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">42.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>11</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608147079991.html" target="_blank">松溪一中设施设备采购（实验室设备更新、班班通及课桌椅等）结果公告</a></td><td>福建省松溪第一中学</td><td class="bidder">福州亨程鑫悦电子工程有限公司</td><td class="money">107.74万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>12</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608140672253.html" target="_blank">松溪一中设施设备采购（小型报告厅设备）结果公告</a></td><td>福建省松溪第一中学</td><td class="bidder">南平市文野传媒有限公司</td><td class="money">68.61万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>13</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260814/f25de70b-d346-4d2b-b138-bfbc3338f61b.html" target="_blank">松溪县旧县乡下塅村农产品加工展销及电商融合项目中标公示</a></td><td>福建省松溪县旧县乡下塅村民委员会</td><td class="bidder">福建永向建设发展有限公司</td><td class="money">144.56万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>14</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260807/2d566e3d-8cc6-442b-8692-7c31e8a49f79.html" target="_blank">南平市松溪县"百年蔗"生态产品园区公共服务设施建设项目——一期—1#、4#监理（重新发布）中标公示</a></td><td>松溪县城市建设发展有限公司</td><td class="bidder">福建兴昌达建设有限公司</td><td class="money">12.40万元</td><td>2026-08-07</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>15</td><td class="project-name"><span class="no-link">松溪县医院血透耗材及服务采购项目中标公告</span></td><td>松溪县医院</td><td class="bidder">（略）</td><td class="money">下浮率20%</td><td>2026-08-17</td><td><span class="source-tag s-ccgp">中国招标网</span></td></tr>
 </tbody>
 </table>
 </div>
 
-<!-- Sub: 其他公告 -->
-<div id="all-other" class="table-wrap hidden">
+<div class="table-wrap hidden" id="all-other">
 <table>
 <thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>招标人</th><th>日期</th><th>来源</th></tr></thead>
 <tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013007/20260824/96e9c8e1-2a07-44b8-ad9c-cfb0094541f2.html" target="_blank">茶平中心小学功能室及环形跑道等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>茶平中心小学</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://www.chinabidding.cn/zbgs/U-vzlDIha.html" target="_blank">中国人民政治协商会议福建省松溪县委员会办公室空调机直接选定采购合同</a></td><td><span class="tag tag-contract">合同公告</span></td><td>松溪县政协委员会办公室</td><td>2026-08-21</td><td><span class="source-tag s-zgzb">中国招标网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013007/20260820/49e7d72c-a297-4408-a406-245956e527b3.html" target="_blank">溪东中学运动场及宿舍楼等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>溪东中学</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013007/20260820/286f677d-ed85-45d5-bb44-45be402b89d3.html" target="_blank">渭田中学卫生间改造及新建南大门等工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>渭田中学</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260820/11ab3d5b-bf91-4e3c-a669-948a03b51b12.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）流标公告</a></td><td><span class="tag tag-other">流标公告</span></td><td>松溪县供销社资产经营管理中心</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
+<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260824/96e9c8e1-2a07-44b8-ad9c-cfb0094541f2.html" target="_blank">茶平中心小学功能室及环形跑道等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平中心小学</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/49e7d72c-a297-4408-a406-245956e527b3.html" target="_blank">溪东中学运动场及宿舍楼等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县溪东中学</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/286f677d-ed85-45d5-bb44-45be402b89d3.html" target="_blank">渭田中学卫生间改造及新建南大门等工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县渭田中学</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260820/11ab3d5b-bf91-4e3c-a669-948a03b51b12.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）流标公告</a></td><td><span class="tag tag-other">其他公告</span></td><td>松溪县供销社资产经营管理中心</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260811/f2295b5e-1dcb-4a85-83b1-e5d283eb002b.html" target="_blank">松溪县郑墩镇张屯村际下岩角垅机耕路硬化项目（二次）合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县郑墩镇张屯村民委员会</td><td>2026-08-11</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>6</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260803/2cbcab5f-9778-4280-821a-58342c137e92.html" target="_blank">松溪县茶平供销社改造提升项目合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平供销社</td><td>2026-08-03</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
 </tbody>
 </table>
 </div>
+
 </div>
 
-<!-- Area: 本周 -->
-<div id="area-thisweek" class="data-section hidden">
+<!-- ============ 本周 ============ -->
+<div class="data-section hidden" id="area-thisweek">
 <div class="section-header">
-<span class="section-title">本周数据 <span class="badge">2</span></span>
+<div class="section-title">本周数据（8月24日-25日） <span class="badge">4</span></div>
 </div>
 <div class="sub-tabs" id="subtabs-thisweek">
-<div class="sub-tab active" onclick="switchSubTab('thisweek','all',event)">全部项目 <span class="tab-count">2</span></div>
-<div class="sub-tab" onclick="switchSubTab('thisweek','tender',event)">招标公告 <span class="tab-count">0</span></div>
-<div class="sub-tab" onclick="switchSubTab('thisweek','win',event)">中标结果 <span class="tab-count">1</span></div>
+<div class="sub-tab active" onclick="switchSubTab('thisweek','all',event)">全部项目 <span class="tab-count">4</span></div>
+<div class="sub-tab" onclick="switchSubTab('thisweek','tender',event)">招标公告 <span class="tab-count">1</span></div>
+<div class="sub-tab" onclick="switchSubTab('thisweek','win',event)">中标结果 <span class="tab-count">2</span></div>
 <div class="sub-tab" onclick="switchSubTab('thisweek','other',event)">其他公告 <span class="tab-count">1</span></div>
 </div>
 
-<div id="thisweek-all" class="table-wrap">
+<div class="table-wrap" id="thisweek-all">
 <table>
 <thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>招标人</th><th>中标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
 <tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260824/792b8f55-a1fe-4435-aeb6-520212c59527.html" target="_blank">2026年松溪县农村供水保障工程--茶平乡中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建利洋建设有限公司</td><td class="money">146.54万元</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013007/20260824/96e9c8e1-2a07-44b8-ad9c-cfb0094541f2.html" target="_blank">茶平中心小学功能室及环形跑道等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>茶平中心小学</td><td>—</td><td>—</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
+<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260825/fa9d5ae7-434b-4dad-b27b-cc4644426928.html" target="_blank">松溪县三和园C区（启步区）工业污水处理厂项目区域减排方案编制服务</a></td><td><span class="tag tag-tender">招标公告</span></td><td>福建松溪开发区经营管理有限公司</td><td>—</td><td class="money">最高限价21万元</td><td>2026-08-25</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260824/792b8f55-a1fe-4435-aeb6-520212c59527.html" target="_blank">2026年松溪县农村供水保障工程--茶平乡中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建利洋建设有限公司</td><td class="money">146.54万元</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012004/20260824/5402b1a3-3fb2-48f7-92e4-65e2ab96b4de.html" target="_blank">县城投运营公司国有资产沿街店面招租中标结果公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">杜林、李胜珍、邱婷、张建</td><td class="money">48.55万元/年</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260824/96e9c8e1-2a07-44b8-ad9c-cfb0094541f2.html" target="_blank">茶平中心小学功能室及环形跑道等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平中心小学</td><td>—</td><td>—</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
 </tbody>
 </table>
 </div>
 
-<div id="thisweek-tender" class="table-wrap hidden">
+<div class="table-wrap hidden" id="thisweek-tender">
 <table>
 <thead><tr><th>#</th><th>项目名称</th><th>招标方式</th><th>招标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
 <tbody>
-<tr><td colspan="7" style="text-align:center;color:#9aa9b9;padding:20px">暂无本周招标公告数据</td></tr>
+<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260825/fa9d5ae7-434b-4dad-b27b-cc4644426928.html" target="_blank">松溪县三和园C区（启步区）工业污水处理厂项目区域减排方案编制服务</a></td><td>公开采购</td><td>福建松溪开发区经营管理有限公司</td><td class="money">最高限价21万元</td><td>2026-08-25</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
 </tbody>
 </table>
 </div>
 
-<div id="thisweek-win" class="table-wrap hidden">
+<div class="table-wrap hidden" id="thisweek-win">
 <table>
 <thead><tr><th>#</th><th>项目名称</th><th>招标人</th><th>中标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
 <tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260824/792b8f55-a1fe-4435-aeb6-520212c59527.html" target="_blank">2026年松溪县农村供水保障工程--茶平乡中标公示</a></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建利洋建设有限公司</td><td class="money">146.54万元</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
+<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260824/792b8f55-a1fe-4435-aeb6-520212c59527.html" target="_blank">2026年松溪县农村供水保障工程--茶平乡中标公示</a></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建利洋建设有限公司</td><td class="money">146.54万元</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012004/20260824/5402b1a3-3fb2-48f7-92e4-65e2ab96b4de.html" target="_blank">县城投运营公司国有资产沿街店面招租中标结果公示</a></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">杜林、李胜珍、邱婷、张建</td><td class="money">48.55万元/年</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
 </tbody>
 </table>
 </div>
 
-<div id="thisweek-other" class="table-wrap hidden">
+<div class="table-wrap hidden" id="thisweek-other">
 <table>
 <thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>招标人</th><th>日期</th><th>来源</th></tr></thead>
 <tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013007/20260824/96e9c8e1-2a07-44b8-ad9c-cfb0094541f2.html" target="_blank">茶平中心小学功能室及环形跑道等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>茶平中心小学</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
+<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260824/96e9c8e1-2a07-44b8-ad9c-cfb0094541f2.html" target="_blank">茶平中心小学功能室及环形跑道等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平中心小学</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
 </tbody>
 </table>
 </div>
+
 </div>
 
-<!-- Area: 上周 -->
-<div id="area-lastweek" class="data-section hidden">
+<!-- ============ 上周 ============ -->
+<div class="data-section hidden" id="area-lastweek">
 <div class="section-header">
-<span class="section-title">上周数据 <span class="badge">17</span></span>
+<div class="section-title">上周数据（8月17日-23日） <span class="badge">22</span></div>
 </div>
 <div class="sub-tabs" id="subtabs-lastweek">
-<div class="sub-tab active" onclick="switchSubTab('lastweek','all',event)">全部项目 <span class="tab-count">17</span></div>
-<div class="sub-tab" onclick="switchSubTab('lastweek','tender',event)">招标公告 <span class="tab-count">3</span></div>
-<div class="sub-tab" onclick="switchSubTab('lastweek','win',event)">中标结果 <span class="tab-count">10</span></div>
-<div class="sub-tab" onclick="switchSubTab('lastweek','other',event)">其他公告 <span class="tab-count">4</span></div>
+<div class="sub-tab active" onclick="switchSubTab('lastweek','all',event)">全部项目 <span class="tab-count">22</span></div>
+<div class="sub-tab" onclick="switchSubTab('lastweek','tender',event)">招标公告 <span class="tab-count">4</span></div>
+<div class="sub-tab" onclick="switchSubTab('lastweek','win',event)">中标结果 <span class="tab-count">13</span></div>
+<div class="sub-tab" onclick="switchSubTab('lastweek','other',event)">其他公告 <span class="tab-count">5</span></div>
 </div>
 
-<div id="lastweek-all" class="table-wrap">
+<div class="table-wrap" id="lastweek-all">
 <table>
 <thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>招标人</th><th>中标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
 <tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260821/becad0f8-3448-4cc4-875c-ea0a9d563092.html" target="_blank">松溪县第三中学学生宿舍楼改造项目投标邀请书</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">邀请招标</span></td><td>松溪县第三中学</td><td>—</td><td class="money">109.39万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260821/ad227c1c-13fb-46bf-9f33-52886dece5ae.html" target="_blank">高屯自然村道路改造及林屯村基础设施提升工程中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县郑墩镇林屯村民委员会</td><td class="bidder">福建晋恒建设工程有限公司</td><td class="money">63.64万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260821/FJS-2001553202608218116638.html" target="_blank">松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">竞争性磋商</span></td><td>松溪县自然资源局</td><td class="bidder">福建省闽北地质工程勘察院</td><td class="money">79.80万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://www.chinabidding.cn/zbgs/U-vzlDIha.html" target="_blank">中国人民政治协商会议福建省松溪县委员会办公室空调机直接选定采购合同</a></td><td><span class="tag tag-contract">合同公告</span></td><td>松溪县政协委员会办公室</td><td>—</td><td>—</td><td>2026-08-21</td><td><span class="source-tag s-zgzb">中国招标网</span></td></tr>
-<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260820/08668038-9706-49da-97d8-9c33fbc76535.html" target="_blank">2026年松溪县农村供水保障工程(旧县乡)施工投标邀请书</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">邀请招标</span></td><td>松溪县旧县乡人民政府</td><td>—</td><td class="money">167.19万元</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>6</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013007/20260820/49e7d72c-a297-4408-a406-245956e527b3.html" target="_blank">溪东中学运动场及宿舍楼等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>溪东中学</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>7</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013007/20260820/286f677d-ed85-45d5-bb44-45be402b89d3.html" target="_blank">渭田中学卫生间改造及新建南大门等工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>渭田中学</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>8</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260820/11ab3d5b-bf91-4e3c-a669-948a03b51b12.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）流标公告</a></td><td><span class="tag tag-other">流标公告</span></td><td>松溪县供销社资产经营管理中心</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>9</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/15f1c561-ca31-4a28-8c99-4e299412ec24.html" target="_blank">松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">公开招标</span></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">福建鑫楷鼎建设工程有限公司</td><td class="money">1270.63万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>10</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/0c08f66d-4a48-4ab9-bdf1-aa07213bf850.html" target="_blank">松溪县老旧小区二期改造及配套基础设施提升工程--古城路片区环卫设施提升工程中标结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">公开招标</span></td><td>松溪县住房和城乡建设局</td><td class="bidder">福建省湛盛建设工程有限公司</td><td class="money">36.18万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>11</td><td class="project-name"><a href="https://ggzy.np.gov.cn/npztb/qyzbxx/013004/20260818/bb5a278f-e471-41a3-824c-3d405c256512.html" target="_blank">松溪县三和循环经济产业园标准化厂房和基础设施提升项目—开闭所及高压室配电业扩工程中标候选人公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>国网福建省电力有限公司松溪县供电公司</td><td class="bidder">福建省南平闽延电力建设有限公司</td><td class="money">167.64万元</td><td>2026-08-18</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>12</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260817/3e213e6e-5e1d-43d2-bcc4-779f64da0b9e.html" target="_blank">松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">公开采购</span></td><td>松溪县城市建设综合开发公司</td><td>—</td><td class="money">72.41万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>13</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/d7da564b-53b4-448b-a392-22e0b4e60279.html" target="_blank">茶平乡惠民公共空间改造提升工程中标公示</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">邀请招标</span></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建省政东建设有限公司</td><td class="money">175.92万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>14</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/1d66a456-b8a5-47c4-8c12-db2995134209.html" target="_blank">松溪县红旗街片区棚户区改造项目—A、B地块（B地块）设计方案优化服务采购中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设发展有限公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">72.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>15</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/b478a3f2-273c-4107-99b4-8449d084e882.html" target="_blank">松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设综合开发公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">42.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>16</td><td class="project-name"><a href="https://songxixian.okcis.cn/drww20260817164009098826.html" target="_blank">松溪县医院血透耗材及服务采购项目中标公告</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县医院</td><td class="bidder">详情见原文</td><td class="money">下浮率20%</td><td>2026-08-17</td><td><span class="source-tag s-zgzb">中国招标网</span></td></tr>
-<tr><td>17</td><td class="project-name"><a href="https://songxixian.okcis.cn/drww20260817173602453586.html" target="_blank">松溪县城区单元控制性详细规划原民政局及周边地块调整动态维护</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县</td><td class="bidder">详情见原文</td><td>—</td><td>2026-08-17</td><td><span class="source-tag s-zgzb">中国招标网</span></td></tr>
+<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260821/becad0f8-3448-4cc4-875c-ea0a9d563092.html" target="_blank">松溪县第三中学学生宿舍楼改造项目投标邀请书</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">邀请招标</span></td><td>松溪县第三中学</td><td>—</td><td class="money">控制价109.39万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260821/ad227c1c-13fb-46bf-9f33-52886dece5ae.html" target="_blank">高屯自然村道路改造及林屯村基础设施提升工程中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县郑墩镇林屯村民委员会</td><td class="bidder">福建晋恒建设工程有限公司</td><td class="money">63.64万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260821/FJS-2001553202608218116638.html" target="_blank">松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">竞争性磋商</span></td><td>松溪县自然资源局</td><td class="bidder">福建省闽北地质工程勘察院</td><td class="money">79.80万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260820/08668038-9706-49da-97d8-9c33fbc76535.html" target="_blank">2026年松溪县农村供水保障工程 (旧县乡) 施工投标邀请书</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">邀请招标</span></td><td>松溪县旧县乡人民政府</td><td>—</td><td class="money">控制价167.19万元</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/49e7d72c-a297-4408-a406-245956e527b3.html" target="_blank">溪东中学运动场及宿舍楼等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县溪东中学</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>6</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/286f677d-ed85-45d5-bb44-45be402b89d3.html" target="_blank">渭田中学卫生间改造及新建南大门等工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县渭田中学</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>7</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260820/11ab3d5b-bf91-4e3c-a669-948a03b51b12.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）流标公告</a></td><td><span class="tag tag-other">其他公告</span></td><td>松溪县供销社资产经营管理中心</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>8</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/15f1c561-ca31-4a28-8c99-4e299412ec24.html" target="_blank">松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">福建鑫楷鼎建设工程有限公司</td><td class="money">1270.63万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>9</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/0c08f66d-4a48-4ab9-bdf1-aa07213bf850.html" target="_blank">松溪县老旧小区二期改造及配套基础设施提升工程--古城路片区环卫设施提升工程中标结果公告</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县住房和城乡建设局</td><td class="bidder">福建省湛盛建设工程有限公司</td><td class="money">36.18万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>10</td><td class="project-name"><a href="https://ggzy.np.gov.cn/npztb/qyzbxx/013004/20260818/bb5a278f-e471-41a3-824c-3d405c256512.html" target="_blank">松溪县三和循环经济产业园标准化厂房和基础设施提升项目—开闭所及高压室配电业扩工程中标候选人公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>国网福建省电力有限公司松溪县供电公司</td><td class="bidder">福建省南平闽延电力建设有限公司</td><td class="money">167.64万元</td><td>2026-08-18</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>11</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/d7da564b-53b4-448b-a392-22e0b4e60279.html" target="_blank">茶平乡惠民公共空间改造提升工程中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建省政东建设有限公司</td><td class="money">175.92万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>12</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/1d66a456-b8a5-47c4-8c12-db2995134209.html" target="_blank">松溪县红旗街片区棚户区改造项目—A、B地块（B地块）设计方案优化服务采购中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设发展有限公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">72.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>13</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/b478a3f2-273c-4107-99b4-8449d084e882.html" target="_blank">松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设综合开发公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">42.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>14</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260817/3e213e6e-5e1d-43d2-bcc4-779f64da0b9e.html" target="_blank">松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</a></td><td><span class="tag tag-tender">招标公告</span></td><td>松溪县城市建设综合开发公司</td><td>—</td><td class="money">最高限价72.41万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>15</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608147079991.html" target="_blank">松溪一中设施设备采购（实验室设备更新、班班通及课桌椅等）结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">询价</span></td><td>福建省松溪第一中学</td><td class="bidder">福州亨程鑫悦电子工程有限公司</td><td class="money">107.74万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>16</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608140672253.html" target="_blank">松溪一中设施设备采购（小型报告厅设备）结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">询价</span></td><td>福建省松溪第一中学</td><td class="bidder">南平市文野传媒有限公司</td><td class="money">68.61万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>17</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260814/f25de70b-d346-4d2b-b138-bfbc3338f61b.html" target="_blank">松溪县旧县乡下塅村农产品加工展销及电商融合项目中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>福建省松溪县旧县乡下塅村民委员会</td><td class="bidder">福建永向建设发展有限公司</td><td class="money">144.56万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>18</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260814/e129b897-281c-497b-bfa1-3cac47858b4e.html" target="_blank">县城投运营公司国有资产沿街店面招租招标公告</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">招租</span></td><td>松溪县城市资产投资运营有限公司</td><td>—</td><td>—</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>19</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260811/f2295b5e-1dcb-4a85-83b1-e5d283eb002b.html" target="_blank">松溪县郑墩镇张屯村际下岩角垅机耕路硬化项目（二次）合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县郑墩镇张屯村民委员会</td><td>—</td><td>—</td><td>2026-08-11</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>20</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260811/d92e103a-5f70-4793-86f4-0f7f148e7a03.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）招标公告</a></td><td><span class="tag tag-other">其他公告</span></td><td>松溪县供销社资产经营管理中心</td><td>—</td><td>—</td><td>2026-08-11</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>21</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260807/2d566e3d-8cc6-442b-8692-7c31e8a49f79.html" target="_blank">南平市松溪县"百年蔗"生态产品园区公共服务设施建设项目——一期—1#、4#监理（重新发布）中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设发展有限公司</td><td class="bidder">福建兴昌达建设有限公司</td><td class="money">12.40万元</td><td>2026-08-07</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>22</td><td class="project-name"><span class="no-link">松溪县医院血透耗材及服务采购项目中标公告</span></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县医院</td><td class="bidder">（略）</td><td class="money">下浮率20%</td><td>2026-08-17</td><td><span class="source-tag s-ccgp">中国招标网</span></td></tr>
 </tbody>
 </table>
 </div>
 
-<div id="lastweek-tender" class="table-wrap hidden">
+<div class="table-wrap hidden" id="lastweek-tender">
 <table>
 <thead><tr><th>#</th><th>项目名称</th><th>招标方式</th><th>招标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
 <tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260821/becad0f8-3448-4cc4-875c-ea0a9d563092.html" target="_blank">松溪县第三中学学生宿舍楼改造项目投标邀请书</a></td><td>邀请招标</td><td>松溪县第三中学</td><td class="money">109.39万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260820/08668038-9706-49da-97d8-9c33fbc76535.html" target="_blank">2026年松溪县农村供水保障工程(旧县乡)施工投标邀请书</a></td><td>邀请招标</td><td>松溪县旧县乡人民政府</td><td class="money">167.19万元</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260817/3e213e6e-5e1d-43d2-bcc4-779f64da0b9e.html" target="_blank">松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</a></td><td>公开采购</td><td>松溪县城市建设综合开发公司</td><td class="money">72.41万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
+<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260821/becad0f8-3448-4cc4-875c-ea0a9d563092.html" target="_blank">松溪县第三中学学生宿舍楼改造项目投标邀请书</a></td><td>邀请招标</td><td>松溪县第三中学</td><td class="money">控制价109.39万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260820/08668038-9706-49da-97d8-9c33fbc76535.html" target="_blank">2026年松溪县农村供水保障工程 (旧县乡) 施工投标邀请书</a></td><td>邀请招标</td><td>松溪县旧县乡人民政府</td><td class="money">控制价167.19万元</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260817/3e213e6e-5e1d-43d2-bcc4-779f64da0b9e.html" target="_blank">松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</a></td><td>公开采购</td><td>松溪县城市建设综合开发公司</td><td class="money">最高限价72.41万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260814/e129b897-281c-497b-bfa1-3cac47858b4e.html" target="_blank">县城投运营公司国有资产沿街店面招租招标公告</a></td><td>公开招租</td><td>松溪县城市资产投资运营有限公司</td><td>—</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
 </tbody>
 </table>
 </div>
 
-<div id="lastweek-win" class="table-wrap hidden">
+<div class="table-wrap hidden" id="lastweek-win">
 <table>
 <thead><tr><th>#</th><th>项目名称</th><th>招标人</th><th>中标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
 <tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260821/ad227c1c-13fb-46bf-9f33-52886dece5ae.html" target="_blank">高屯自然村道路改造及林屯村基础设施提升工程中标公示</a></td><td>松溪县郑墩镇林屯村民委员会</td><td class="bidder">福建晋恒建设工程有限公司</td><td class="money">63.64万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260821/FJS-2001553202608218116638.html" target="_blank">松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</a></td><td>松溪县自然资源局</td><td class="bidder">福建省闽北地质工程勘察院</td><td class="money">79.80万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/15f1c561-ca31-4a28-8c99-4e299412ec24.html" target="_blank">松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</a></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">福建鑫楷鼎建设工程有限公司</td><td class="money">1270.63万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/0c08f66d-4a48-4ab9-bdf1-aa07213bf850.html" target="_blank">松溪县老旧小区二期改造及配套基础设施提升工程--古城路片区环卫设施提升工程中标结果公告</a></td><td>松溪县住房和城乡建设局</td><td class="bidder">福建省湛盛建设工程有限公司</td><td class="money">36.18万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/npztb/qyzbxx/013004/20260818/bb5a278f-e471-41a3-824c-3d405c256512.html" target="_blank">松溪县三和循环经济产业园标准化厂房和基础设施提升项目—开闭所及高压室配电业扩工程中标候选人公示</a></td><td>国网福建省电力有限公司松溪县供电公司</td><td class="bidder">福建省南平闽延电力建设有限公司</td><td class="money">167.64万元</td><td>2026-08-18</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>6</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/d7da564b-53b4-448b-a392-22e0b4e60279.html" target="_blank">茶平乡惠民公共空间改造提升工程中标公示</a></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建省政东建设有限公司</td><td class="money">175.92万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>7</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/1d66a456-b8a5-47c4-8c12-db2995134209.html" target="_blank">松溪县红旗街片区棚户区改造项目—A、B地块（B地块）设计方案优化服务采购中标公示</a></td><td>松溪县城市建设发展有限公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">72.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>8</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/b478a3f2-273c-4107-99b4-8449d084e882.html" target="_blank">松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</a></td><td>松溪县城市建设综合开发公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">42.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>9</td><td class="project-name"><a href="https://songxixian.okcis.cn/drww20260817164009098826.html" target="_blank">松溪县医院血透耗材及服务采购项目中标公告</a></td><td>松溪县医院</td><td class="bidder">详情见原文</td><td class="money">下浮率20%</td><td>2026-08-17</td><td><span class="source-tag s-zgzb">中国招标网</span></td></tr>
-<tr><td>10</td><td class="project-name"><a href="https://songxixian.okcis.cn/drww20260817173602453586.html" target="_blank">松溪县城区单元控制性详细规划原民政局及周边地块调整动态维护</a></td><td>松溪县</td><td class="bidder">详情见原文</td><td>—</td><td>2026-08-17</td><td><span class="source-tag s-zgzb">中国招标网</span></td></tr>
+<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260821/ad227c1c-13fb-46bf-9f33-52886dece5ae.html" target="_blank">高屯自然村道路改造及林屯村基础设施提升工程中标公示</a></td><td>松溪县郑墩镇林屯村民委员会</td><td class="bidder">福建晋恒建设工程有限公司</td><td class="money">63.64万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260821/FJS-2001553202608218116638.html" target="_blank">松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</a></td><td>松溪县自然资源局</td><td class="bidder">福建省闽北地质工程勘察院</td><td class="money">79.80万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/15f1c561-ca31-4a28-8c99-4e299412ec24.html" target="_blank">松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</a></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">福建鑫楷鼎建设工程有限公司</td><td class="money">1270.63万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/0c08f66d-4a48-4ab9-bdf1-aa07213bf850.html" target="_blank">松溪县老旧小区二期改造及配套基础设施提升工程--古城路片区环卫设施提升工程中标结果公告</a></td><td>松溪县住房和城乡建设局</td><td class="bidder">福建省湛盛建设工程有限公司</td><td class="money">36.18万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/npztb/qyzbxx/013004/20260818/bb5a278f-e471-41a3-824c-3d405c256512.html" target="_blank">松溪县三和循环经济产业园标准化厂房和基础设施提升项目—开闭所及高压室配电业扩工程中标候选人公示</a></td><td>国网福建省电力有限公司松溪县供电公司</td><td class="bidder">福建省南平闽延电力建设有限公司</td><td class="money">167.64万元</td><td>2026-08-18</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>6</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/d7da564b-53b4-448b-a392-22e0b4e60279.html" target="_blank">茶平乡惠民公共空间改造提升工程中标公示</a></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建省政东建设有限公司</td><td class="money">175.92万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>7</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/1d66a456-b8a5-47c4-8c12-db2995134209.html" target="_blank">松溪县红旗街片区棚户区改造项目—A、B地块（B地块）设计方案优化服务采购中标公示</a></td><td>松溪县城市建设发展有限公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">72.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>8</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/b478a3f2-273c-4107-99b4-8449d084e882.html" target="_blank">松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</a></td><td>松溪县城市建设综合开发公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">42.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>9</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608147079991.html" target="_blank">松溪一中设施设备采购（实验室设备更新、班班通及课桌椅等）结果公告</a></td><td>福建省松溪第一中学</td><td class="bidder">福州亨程鑫悦电子工程有限公司</td><td class="money">107.74万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>10</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608140672253.html" target="_blank">松溪一中设施设备采购（小型报告厅设备）结果公告</a></td><td>福建省松溪第一中学</td><td class="bidder">南平市文野传媒有限公司</td><td class="money">68.61万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>11</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260814/f25de70b-d346-4d2b-b138-bfbc3338f61b.html" target="_blank">松溪县旧县乡下塅村农产品加工展销及电商融合项目中标公示</a></td><td>福建省松溪县旧县乡下塅村民委员会</td><td class="bidder">福建永向建设发展有限公司</td><td class="money">144.56万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>12</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260807/2d566e3d-8cc6-442b-8692-7c31e8a49f79.html" target="_blank">南平市松溪县"百年蔗"生态产品园区公共服务设施建设项目——一期—1#、4#监理（重新发布）中标公示</a></td><td>松溪县城市建设发展有限公司</td><td class="bidder">福建兴昌达建设有限公司</td><td class="money">12.40万元</td><td>2026-08-07</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>13</td><td class="project-name"><span class="no-link">松溪县医院血透耗材及服务采购项目中标公告</span></td><td>松溪县医院</td><td class="bidder">（略）</td><td class="money">下浮率20%</td><td>2026-08-17</td><td><span class="source-tag s-ccgp">中国招标网</span></td></tr>
 </tbody>
 </table>
 </div>
 
-<div id="lastweek-other" class="table-wrap hidden">
+<div class="table-wrap hidden" id="lastweek-other">
 <table>
 <thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>招标人</th><th>日期</th><th>来源</th></tr></thead>
 <tbody>
-<tr><td>1</td><td class="project-name"><a href="https://www.chinabidding.cn/zbgs/U-vzlDIha.html" target="_blank">中国人民政治协商会议福建省松溪县委员会办公室空调机直接选定采购合同</a></td><td><span class="tag tag-contract">合同公告</span></td><td>松溪县政协委员会办公室</td><td>2026-08-21</td><td><span class="source-tag s-zgzb">中国招标网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013007/20260820/49e7d72c-a297-4408-a406-245956e527b3.html" target="_blank">溪东中学运动场及宿舍楼等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>溪东中学</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013007/20260820/286f677d-ed85-45d5-bb44-45be402b89d3.html" target="_blank">渭田中学卫生间改造及新建南大门等工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>渭田中学</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260820/11ab3d5b-bf91-4e3c-a669-948a03b51b12.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）流标公告</a></td><td><span class="tag tag-other">流标公告</span></td><td>松溪县供销社资产经营管理中心</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建省政府采购网</span></td></tr>
+<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/49e7d72c-a297-4408-a406-245956e527b3.html" target="_blank">溪东中学运动场及宿舍楼等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县溪东中学</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/286f677d-ed85-45d5-bb44-45be402b89d3.html" target="_blank">渭田中学卫生间改造及新建南大门等工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县渭田中学</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260820/11ab3d5b-bf91-4e3c-a669-948a03b51b12.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）流标公告</a></td><td><span class="tag tag-other">其他公告</span></td><td>松溪县供销社资产经营管理中心</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260811/f2295b5e-1dcb-4a85-83b1-e5d283eb002b.html" target="_blank">松溪县郑墩镇张屯村际下岩角垅机耕路硬化项目（二次）合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县郑墩镇张屯村民委员会</td><td>2026-08-11</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
+<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260803/2cbcab5f-9778-4280-821a-58342c137e92.html" target="_blank">松溪县茶平供销社改造提升项目合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平供销社</td><td>2026-08-03</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
 </tbody>
 </table>
 </div>
+
 </div>
 
-<!-- Platform Section -->
+<!-- ============ 六大平台采集覆盖区 ============ -->
 <div class="platform-section">
 <div class="section-title">六大平台采集覆盖区</div>
 
-<div class="platform-card" id="p1">
-<div class="platform-header" onclick="togglePlatform('p1')">
+<div class="platform-card" id="platform-1">
+<div class="platform-header" onclick="togglePlatform('platform-1')">
 <span class="p-name">福建省政府采购网（南平公资中心）</span>
-<span class="p-info"><span class="p-badge has-data">16条</span><span class="platform-arrow">▼</span></span>
+<div class="p-info"><span class="p-badge has-data">25条</span><span class="platform-arrow">&#9660;</span></div>
 </div>
 <div class="platform-body">
 <table class="platform-table">
-<thead><tr><th>项目名称</th><th>类型</th><th>日期</th></tr></thead>
+<thead><tr><th>序号</th><th>项目名称</th><th>类型</th><th>日期</th></tr></thead>
 <tbody>
-<tr><td>2026年松溪县农村供水保障工程--茶平乡中标公示</td><td>中标结果</td><td>2026-08-24</td></tr>
-<tr><td>茶平中心小学功能室及环形跑道等改造工程合同公示</td><td>合同备案</td><td>2026-08-24</td></tr>
-<tr><td>松溪县第三中学学生宿舍楼改造项目投标邀请书</td><td>招标公告</td><td>2026-08-21</td></tr>
-<tr><td>高屯自然村道路改造及林屯村基础设施提升工程中标公示</td><td>中标结果</td><td>2026-08-21</td></tr>
-<tr><td>松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</td><td>中标结果</td><td>2026-08-21</td></tr>
-<tr><td>2026年松溪县农村供水保障工程(旧县乡)施工投标邀请书</td><td>招标公告</td><td>2026-08-20</td></tr>
-<tr><td>溪东中学运动场及宿舍楼等改造工程合同公示</td><td>合同备案</td><td>2026-08-20</td></tr>
-<tr><td>渭田中学卫生间改造及新建南大门等工程合同公示</td><td>合同备案</td><td>2026-08-20</td></tr>
-<tr><td>松溪县供销社土产公司门市二楼店面招租（四次）流标公告</td><td>流标公告</td><td>2026-08-20</td></tr>
-<tr><td>松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</td><td>中标结果</td><td>2026-08-19</td></tr>
-<tr><td>松溪县老旧小区二期改造--古城路片区环卫设施提升工程中标结果公告</td><td>中标结果</td><td>2026-08-19</td></tr>
-<tr><td>松溪县三和循环经济产业园--开闭所及高压室配电业扩工程中标候选人公示</td><td>中标结果</td><td>2026-08-18</td></tr>
-<tr><td>松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</td><td>招标公告</td><td>2026-08-17</td></tr>
-<tr><td>茶平乡惠民公共空间改造提升工程中标公示</td><td>中标结果</td><td>2026-08-17</td></tr>
-<tr><td>松溪县红旗街片区棚户区改造项目—B地块设计方案优化服务采购中标公示</td><td>中标结果</td><td>2026-08-17</td></tr>
-<tr><td>松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</td><td>中标结果</td><td>2026-08-17</td></tr>
+<tr><td>1</td><td>松溪县三和园C区（启步区）工业污水处理厂项目区域减排方案编制服务</td><td>招标公告</td><td>2026-08-25</td></tr>
+<tr><td>2</td><td>2026年松溪县农村供水保障工程--茶平乡中标公示</td><td>中标结果</td><td>2026-08-24</td></tr>
+<tr><td>3</td><td>县城投运营公司国有资产沿街店面招租中标结果公示</td><td>中标结果</td><td>2026-08-24</td></tr>
+<tr><td>4</td><td>茶平中心小学功能室及环形跑道等改造工程合同公示</td><td>合同备案</td><td>2026-08-24</td></tr>
+<tr><td>5</td><td>松溪县第三中学学生宿舍楼改造项目投标邀请书</td><td>招标公告</td><td>2026-08-21</td></tr>
+<tr><td>6</td><td>高屯自然村道路改造及林屯村基础设施提升工程中标公示</td><td>中标结果</td><td>2026-08-21</td></tr>
+<tr><td>7</td><td>松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</td><td>中标结果</td><td>2026-08-21</td></tr>
+<tr><td>8</td><td>2026年松溪县农村供水保障工程 (旧县乡) 施工投标邀请书</td><td>招标公告</td><td>2026-08-20</td></tr>
+<tr><td>9</td><td>溪东中学运动场及宿舍楼等改造工程合同公示</td><td>合同备案</td><td>2026-08-20</td></tr>
+<tr><td>10</td><td>渭田中学卫生间改造及新建南大门等工程合同公示</td><td>合同备案</td><td>2026-08-20</td></tr>
+<tr><td>11</td><td>松溪县供销社门市二楼店面招租（四次）流标公告</td><td>其他公告</td><td>2026-08-20</td></tr>
+<tr><td>12</td><td>松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</td><td>中标结果</td><td>2026-08-19</td></tr>
+<tr><td>13</td><td>松溪县老旧小区二期改造--古城路片区环卫设施提升工程中标结果公告</td><td>中标结果</td><td>2026-08-19</td></tr>
+<tr><td>14</td><td>松溪县三和循环经济产业园--开闭所及高压室配电业扩工程中标候选人公示</td><td>中标结果</td><td>2026-08-18</td></tr>
+<tr><td>15</td><td>茶平乡惠民公共空间改造提升工程中标公示</td><td>中标结果</td><td>2026-08-17</td></tr>
+<tr><td>16</td><td>松溪县红旗街片区棚户区改造项目B地块设计方案优化服务采购中标公示</td><td>中标结果</td><td>2026-08-17</td></tr>
+<tr><td>17</td><td>松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</td><td>中标结果</td><td>2026-08-17</td></tr>
+<tr><td>18</td><td>松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</td><td>招标公告</td><td>2026-08-17</td></tr>
+<tr><td>19</td><td>松溪一中设施设备采购（实验室设备更新、班班通及课桌椅等）结果公告</td><td>中标结果</td><td>2026-08-14</td></tr>
+<tr><td>20</td><td>松溪一中设施设备采购（小型报告厅设备）结果公告</td><td>中标结果</td><td>2026-08-14</td></tr>
+<tr><td>21</td><td>松溪县旧县乡下塅村农产品加工展销及电商融合项目中标公示</td><td>中标结果</td><td>2026-08-14</td></tr>
+<tr><td>22</td><td>县城投运营公司国有资产沿街店面招租招标公告</td><td>招标公告</td><td>2026-08-14</td></tr>
+<tr><td>23</td><td>松溪县郑墩镇张屯村际下岩角垅机耕路硬化项目（二次）合同公示</td><td>合同备案</td><td>2026-08-11</td></tr>
+<tr><td>24</td><td>松溪县供销社门市二楼店面招租（四次）招标公告</td><td>其他公告</td><td>2026-08-11</td></tr>
+<tr><td>25</td><td>松溪县茶平供销社改造提升项目合同公示</td><td>合同备案</td><td>2026-08-03</td></tr>
 </tbody>
 </table>
 </div>
 </div>
 
-<div class="platform-card" id="p2">
-<div class="platform-header" onclick="togglePlatform('p2')">
+<div class="platform-card" id="platform-2">
+<div class="platform-header" onclick="togglePlatform('platform-2')">
 <span class="p-name">中国政府采购网</span>
-<span class="p-info"><span class="p-badge no-data">0条</span><span class="platform-arrow">▼</span></span>
+<div class="p-info"><span class="p-badge no-data">0条</span><span class="platform-arrow">&#9660;</span></div>
 </div>
 <div class="platform-body">
-<div class="no-data-msg">与福建省政府采购网数据同步，无松溪独立数据</div>
+<div class="no-data-msg">与福建省政府采购网（主数据源）同步，无松溪独立数据</div>
 </div>
 </div>
 
-<div class="platform-card" id="p3">
-<div class="platform-header" onclick="togglePlatform('p3')">
-<span class="p-name">中国招标网（采购与招标网）</span>
-<span class="p-info"><span class="p-badge has-data">3条</span><span class="platform-arrow">▼</span></span>
+<div class="platform-card" id="platform-3">
+<div class="platform-header" onclick="togglePlatform('platform-3')">
+<span class="p-name">千里马招标网</span>
+<div class="p-info"><span class="p-badge no-data">0条</span><span class="platform-arrow">&#9660;</span></div>
+</div>
+<div class="platform-body">
+<div class="no-data-msg">未检索到松溪独立数据</div>
+</div>
+</div>
+
+<div class="platform-card" id="platform-4">
+<div class="platform-header" onclick="togglePlatform('platform-4')">
+<span class="p-name">中国招标网</span>
+<div class="p-info"><span class="p-badge has-data">1条</span><span class="platform-arrow">&#9660;</span></div>
 </div>
 <div class="platform-body">
 <table class="platform-table">
-<thead><tr><th>项目名称</th><th>类型</th><th>日期</th></tr></thead>
+<thead><tr><th>序号</th><th>项目名称</th><th>类型</th><th>日期</th></tr></thead>
 <tbody>
-<tr><td>松溪县医院血透耗材及服务采购项目中标公告</td><td>中标结果</td><td>2026-08-17</td></tr>
-<tr><td>松溪县城区单元控制性详细规划原民政局及周边地块调整动态维护</td><td>中标结果</td><td>2026-08-17</td></tr>
-<tr><td>松溪县政协委员会办公室空调机直接选定采购合同</td><td>合同公告</td><td>2026-08-21</td></tr>
+<tr><td>1</td><td>松溪县医院血透耗材及服务采购项目中标公告</td><td>中标结果</td><td>2026-08-17</td></tr>
 </tbody>
 </table>
 </div>
 </div>
 
-<div class="platform-card" id="p4">
-<div class="platform-header" onclick="togglePlatform('p4')">
-<span class="p-name">千里马招标网</span>
-<span class="p-info"><span class="p-badge no-data">0条</span><span class="platform-arrow">▼</span></span>
-</div>
-<div class="platform-body">
-<div class="no-data-msg">未检索到松溪独立数据</div>
-</div>
-</div>
-
-<div class="platform-card" id="p5">
-<div class="platform-header" onclick="togglePlatform('p5')">
+<div class="platform-card" id="platform-5">
+<div class="platform-header" onclick="togglePlatform('platform-5')">
 <span class="p-name">工采通电子招投标交易平台</span>
-<span class="p-info"><span class="p-badge no-data">0条</span><span class="platform-arrow">▼</span></span>
+<div class="p-info"><span class="p-badge no-data">0条</span><span class="platform-arrow">&#9660;</span></div>
 </div>
 <div class="platform-body">
-<div class="no-data-msg">未检索到松溪独立数据</div>
+<div class="no-data-msg">数据来自南平公资中心聚合，无松溪独立数据</div>
 </div>
 </div>
 
-<div class="platform-card" id="p6">
-<div class="platform-header" onclick="togglePlatform('p6')">
+<div class="platform-card" id="platform-6">
+<div class="platform-header" onclick="togglePlatform('platform-6')">
 <span class="p-name">中国招标投标公共服务平台</span>
-<span class="p-info"><span class="p-badge no-data">0条</span><span class="platform-arrow">▼</span></span>
+<div class="p-info"><span class="p-badge no-data">0条</span><span class="platform-arrow">&#9660;</span></div>
 </div>
 <div class="platform-body">
-<div class="no-data-msg">未检索到松溪独立数据</div>
+<div class="no-data-msg">聚焦省级及以上项目，县级项目极少收录，未检索到松溪独立数据</div>
 </div>
 </div>
+
 </div>
 
 <div class="footer">
-<p>数据周期：2026年8月17日 - 2026年8月24日 | 生成时间：2026-08-25 12:11</p>
-<p>数据来源：福建省政府采购网、中国政府采购网、千里马招标网、中国招标网、工采通、中国招标投标公共服务平台</p>
+<p>数据周期：2026年8月17日 - 2026年8月25日 | 生成时间：2026-08-25 12:11</p>
+<p>数据来源：福建省政府采购网（南平公资中心）、中国政府采购网、千里马招标网、中国招标网、工采通、中国招标投标公共服务平台</p>
 <p>采集频率：每日10/12/16/18点自动采集并推送更新</p>
 <p>页面地址：<a href="https://seven87408.github.io/songxi-zhaobiao/" target="_blank">https://seven87408.github.io/songxi-zhaobiao/</a></p>
-<p>免责声明：本页面数据由自动采集程序从公开渠道获取，仅供参考，不构成任何投资或投标建议。具体信息以原始发布平台为准。</p>
+<p>免责声明：本页面数据由自动采集程序汇总整理，仅供参考，具体信息以各平台原始公告为准。</p>
 </div>
+
 </div>
 
 <script>
