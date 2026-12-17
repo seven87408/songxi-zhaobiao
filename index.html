@@ -7,533 +7,204 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC','Helvetica Neue',Arial,sans-serif;font-size:15px;line-height:1.8;color:#333;background:linear-gradient(135deg,#f4f8fe 0%,#eef3fb 30%,#e8eef8 60%,#e2eaf6 100%);min-height:100vh;position:relative}
-body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at 15% 20%,rgba(54,110,183,0.06) 0%,transparent 50%),radial-gradient(circle at 85% 80%,rgba(100,150,220,0.05) 0%,transparent 50%);pointer-events:none;z-index:0}
-.container{max-width:1280px;margin:0 auto;padding:24px 20px 40px;position:relative;z-index:1}
-.header{text-align:center;padding:32px 20px 28px;background:rgba(255,255,255,0.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px;box-shadow:0 2px 20px rgba(30,80,150,0.08);margin-bottom:20px}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 15% 20%,rgba(54,110,183,.06) 0%,transparent 50%),radial-gradient(circle at 85% 80%,rgba(100,150,220,.05) 0%,transparent 50%);pointer-events:none;z-index:0}
+.container{max-width:1380px;margin:0 auto;padding:24px 20px 40px;position:relative;z-index:1}
+.header{text-align:center;padding:32px 20px 28px;background:rgba(255,255,255,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:16px;box-shadow:0 2px 20px rgba(30,80,150,.08);margin-bottom:20px}
 .header h1{font-size:28px;font-weight:700;color:#1a3a5c;letter-spacing:2px;margin-bottom:6px}
 .header .date-range{font-size:18px;font-weight:700;color:#3b6db5;margin-bottom:10px}
-.header .subtitle{font-size:16px;color:#4a6a8a;margin-bottom:14px}
+.header .subtitle{font-size:15px;color:#4a6a8a;margin-bottom:14px}
 .header .meta-row{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;font-size:14px;color:#6a8aaa}
 .header .meta-row span{display:inline-flex;align-items:center;gap:4px}
 .header .meta-row .dot{display:inline-block;width:6px;height:6px;background:#5b9bd5;border-radius:50%;margin-right:6px}
-.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
-.stat-card{background:rgba(255,255,255,0.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:18px 16px;text-align:center;cursor:pointer;transition:all 0.3s ease;border:1px solid rgba(255,255,255,0.7);box-shadow:0 2px 12px rgba(30,80,150,0.06)}
-.stat-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(30,80,150,0.15);border-color:rgba(91,155,213,0.4)}
+.stats-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.stat-card{background:rgba(255,255,255,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:18px 12px;text-align:center;cursor:pointer;transition:all .25s ease;border:1px solid rgba(255,255,255,.75);box-shadow:0 2px 12px rgba(30,80,150,.06)}
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(30,80,150,.15);border-color:rgba(91,155,213,.4)}
 .stat-card .stat-num{font-size:34px;font-weight:700;line-height:1.2}
 .stat-card .stat-label{font-size:15px;color:#6a8aaa;margin-top:6px}
-.stat-card.s-total .stat-num{color:#1a3a5c}
-.stat-card.s-tender .stat-num{color:#d4380d}
-.stat-card.s-win .stat-num{color:#389e0d}
-.stat-card.s-other .stat-num{color:#531dab}
-.stat-card.active{border:2px solid #5b9bd5;background:rgba(91,155,213,0.1)}
-.hint-box{background:rgba(255,248,235,0.7);border:1px solid rgba(250,173,20,0.3);border-radius:10px;padding:14px 20px;margin-bottom:22px;font-size:14px;color:#8c6e2a;line-height:1.9}
+.s-total .stat-num{color:#1a3a5c}.s-tender .stat-num{color:#d4380d}.s-win .stat-num{color:#389e0d}.s-contract .stat-num{color:#096dd9}.s-other .stat-num{color:#531dab}
+.hint-box{background:rgba(255,248,235,.72);border:1px solid rgba(250,173,20,.3);border-radius:10px;padding:14px 20px;margin-bottom:22px;font-size:14px;color:#8c6e2a;line-height:1.9}
 .area-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;max-width:520px;margin-left:auto;margin-right:auto}
-.area-tab{padding:10px 0;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;transition:all 0.3s ease;background:rgba(255,255,255,0.7);color:#4a6a8a;border:1px solid rgba(255,255,255,0.8);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.area-tab:hover{background:rgba(91,155,213,0.1);color:#1a3a5c}
-.area-tab.active{background:linear-gradient(135deg,#3b6db5,#5b9bd5);color:#fff;box-shadow:0 4px 12px rgba(91,155,213,0.35);border-color:transparent}
-.data-section{background:rgba(255,255,255,0.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:24px;box-shadow:0 2px 16px rgba(30,80,150,0.06);margin-bottom:24px;border:1px solid rgba(255,255,255,0.6)}
-.data-section .section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px}
-.data-section .section-title{font-size:20px;font-weight:700;color:#16467a;display:flex;align-items:center;gap:8px}
-.data-section .section-title .badge{display:inline-block;background:#5b9bd5;color:#fff;font-size:14px;font-weight:600;padding:2px 12px;border-radius:20px;min-width:32px;text-align:center}
-.sub-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
-.sub-tab{padding:6px 0;border-radius:20px;font-size:14px;cursor:pointer;transition:all 0.2s ease;background:rgba(255,255,255,0.6);color:#6a8aaa;border:1px solid rgba(200,210,220,0.5);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:6px}
-.sub-tab .tab-count{display:inline-block;font-size:12px;background:rgba(255,255,255,0.3);padding:0 8px;border-radius:10px;flex-shrink:0}
-.sub-tab:hover{background:rgba(91,155,213,0.08);color:#3b6db5}
-.sub-tab.active{background:linear-gradient(135deg,#3b6db5,#5b9bd5);color:#fff;border-color:transparent;font-weight:600;box-shadow:0 4px 12px rgba(91,155,213,0.35)}
-.sub-tab.active .tab-count{background:rgba(255,255,255,0.25)}
+.area-tab{padding:10px 0;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;transition:all .25s ease;background:rgba(255,255,255,.7);color:#4a6a8a;border:1px solid rgba(255,255,255,.8);text-align:center}
+.area-tab:hover{background:rgba(91,155,213,.1);color:#1a3a5c}
+.area-tab.active{background:linear-gradient(135deg,#3b6db5,#5b9bd5);color:#fff;box-shadow:0 4px 12px rgba(91,155,213,.35);border-color:transparent}
+.data-section{background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:24px;box-shadow:0 2px 16px rgba(30,80,150,.06);margin-bottom:24px;border:1px solid rgba(255,255,255,.65)}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px}
+.section-title{font-size:20px;font-weight:700;color:#16467a;display:flex;align-items:center;gap:8px}
+.section-title .badge{display:inline-block;background:#5b9bd5;color:#fff;font-size:14px;font-weight:600;padding:2px 12px;border-radius:20px;min-width:32px;text-align:center}
+.section-note{font-size:13px;color:#7b91a7}
+.sub-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.sub-tab{padding:7px 4px;border-radius:20px;font-size:14px;cursor:pointer;transition:all .2s ease;background:rgba(255,255,255,.65);color:#6a8aaa;border:1px solid rgba(200,210,220,.5);text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
+.sub-tab .tab-count{display:inline-block;font-size:12px;background:rgba(91,155,213,.09);padding:0 8px;border-radius:10px;flex-shrink:0}
+.sub-tab:hover{background:rgba(91,155,213,.08);color:#3b6db5}
+.sub-tab.active{background:linear-gradient(135deg,#3b6db5,#5b9bd5);color:#fff;border-color:transparent;font-weight:600;box-shadow:0 4px 12px rgba(91,155,213,.25)}
+.sub-tab.active .tab-count{background:rgba(255,255,255,.25)}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
-thead tr{background:linear-gradient(135deg,rgba(91,155,213,0.12),rgba(91,155,213,0.06))}
-th{padding:12px 10px;text-align:left;font-weight:600;color:#16467a;border-bottom:2px solid rgba(91,155,213,0.2);font-size:14px;white-space:nowrap}
-th:first-child{text-align:center;width:40px}
-td{padding:10px;border-bottom:1px solid rgba(200,210,220,0.3);font-size:14px;vertical-align:top}
-tr:hover{background:rgba(91,155,213,0.04)}
+thead tr{background:linear-gradient(135deg,rgba(91,155,213,.12),rgba(91,155,213,.06))}
+th{padding:12px 10px;text-align:left;font-weight:600;color:#16467a;border-bottom:2px solid rgba(91,155,213,.2);font-size:14px;white-space:nowrap}
+th:first-child{text-align:center;width:44px}
+td{padding:11px 10px;border-bottom:1px solid rgba(200,210,220,.3);font-size:14px;vertical-align:top}
+tbody tr:hover{background:rgba(91,155,213,.04)}
 td:first-child{text-align:center;color:#9aa9b9;font-weight:600}
-.project-name a{color:#2c6cb0;text-decoration:none;font-weight:500}
-.project-name a:hover{text-decoration:underline;color:#1a4a80}
-.project-name .no-link{color:#555;cursor:default}
-.money{color:#d4380d;font-weight:600;white-space:nowrap}
-.bidder{color:#389e0d;font-weight:500}
-.source-tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:4px;white-space:nowrap}
-.s-fjzfcg{background:rgba(24,144,255,0.1);color:#2c6cb0;border:1px solid rgba(24,144,255,0.2)}
-.s-ccgp{background:rgba(82,196,26,0.1);color:#52c41a;border:1px solid rgba(82,196,26,0.2)}
-.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:4px;white-space:nowrap}
-.tag-tender{background:rgba(24,144,255,0.1);color:#1890ff;border:1px solid rgba(24,144,255,0.2)}
-.tag-win{background:rgba(82,196,26,0.1);color:#389e0d;border:1px solid rgba(82,196,26,0.2)}
-.tag-contract{background:rgba(19,194,194,0.1);color:#13c2c2;border:1px solid rgba(19,194,194,0.2)}
-.tag-correction{background:rgba(250,173,20,0.1);color:#d48806;border:1px solid rgba(250,173,20,0.2)}
-.tag-pre-deal{background:rgba(250,140,22,0.1);color:#d4380d;border:1px solid rgba(250,140,22,0.2)}
-.tag-other{background:rgba(114,46,209,0.08);color:#531dab;border:1px solid rgba(114,46,209,0.15)}
-.subtype{display:inline-block;font-size:12px;color:#8c6e2a;background:rgba(250,173,20,0.08);padding:1px 6px;border-radius:3px;margin-left:4px}
-.platform-section{margin-top:30px}
-.platform-section .section-title{font-size:20px;font-weight:700;color:#16467a;margin-bottom:16px;display:flex;align-items:center;gap:8px}
-.platform-card{background:rgba(255,255,255,0.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;margin-bottom:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.6);box-shadow:0 2px 10px rgba(30,80,150,0.05)}
-.platform-header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;cursor:pointer;transition:background 0.2s}
-.platform-header:hover{background:rgba(91,155,213,0.05)}
-.platform-header .p-name{font-size:16px;font-weight:600;color:#16467a}
-.platform-header .p-info{display:flex;gap:16px;align-items:center;font-size:14px;color:#6a8aaa}
-.platform-header .p-badge{display:inline-block;font-size:13px;padding:2px 12px;border-radius:12px;font-weight:600}
-.p-badge.has-data{background:rgba(82,196,26,0.1);color:#389e0d;border:1px solid rgba(82,196,26,0.2)}
-.p-badge.no-data{background:rgba(180,190,200,0.1);color:#9aa9b9;border:1px solid rgba(180,190,200,0.2)}
-.platform-arrow{transition:transform 0.3s;color:#9aa9b9;font-size:18px}
-.platform-card.expanded .platform-arrow{transform:rotate(180deg)}
-.platform-body{display:none;padding:0 20px 16px}
-.platform-card.expanded .platform-body{display:block}
-.platform-table{width:100%;border-collapse:collapse;font-size:14px}
-.platform-table th{padding:8px 10px;text-align:left;font-size:13px;color:#16467a;background:rgba(91,155,213,0.06);border-bottom:1px solid rgba(91,155,213,0.15)}
-.platform-table td{padding:8px 10px;border-bottom:1px solid rgba(200,210,220,0.3);font-size:14px}
-.platform-table tr:hover{background:rgba(91,155,213,0.03)}
-.no-data-msg{padding:16px;text-align:center;color:#9aa9b9;font-size:14px}
-.footer{text-align:center;padding:24px 20px;color:#9aa9b9;font-size:14px;line-height:2;border-top:1px solid rgba(200,210,220,0.3);margin-top:30px}
-.footer a{color:#5b9bd5;text-decoration:none}
-.footer a:hover{text-decoration:underline}
+.project-name{min-width:280px}.project-name a{color:#2c6cb0;text-decoration:none;font-weight:500}.project-name a:hover{text-decoration:underline;color:#1a4a80}
+.money{color:#d4380d;font-weight:600;white-space:nowrap}.bidder{color:#389e0d;font-weight:500}.issuer{min-width:160px}.category-text{white-space:nowrap}.date-text{white-space:nowrap}
+.source-tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:4px;white-space:nowrap}.s-fjzfcg{background:rgba(24,144,255,.1);color:#2c6cb0;border:1px solid rgba(24,144,255,.2)}.s-ccgp{background:rgba(82,196,26,.1);color:#389e0d;border:1px solid rgba(82,196,26,.2)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:4px;white-space:nowrap}.tag-tender{background:rgba(24,144,255,.1);color:#1890ff;border:1px solid rgba(24,144,255,.2)}.tag-win{background:rgba(82,196,26,.1);color:#389e0d;border:1px solid rgba(82,196,26,.2)}.tag-contract{background:rgba(19,194,194,.1);color:#08979c;border:1px solid rgba(19,194,194,.2)}.tag-correction{background:rgba(250,173,20,.1);color:#d48806;border:1px solid rgba(250,173,20,.2)}.tag-other{background:rgba(114,46,209,.08);color:#531dab;border:1px solid rgba(114,46,209,.15)}
+.subtype{display:inline-block;font-size:12px;color:#8c6e2a;background:rgba(250,173,20,.08);padding:1px 6px;border-radius:3px;margin-left:4px;white-space:nowrap}
+.empty-row{text-align:center!important;color:#9aa9b9!important;padding:30px!important}
+.platform-section{margin-top:30px}.platform-section>.section-title{margin-bottom:16px}
+.platform-card{background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;margin-bottom:12px;overflow:hidden;border:1px solid rgba(255,255,255,.65);box-shadow:0 2px 10px rgba(30,80,150,.05)}
+.platform-header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;cursor:pointer;transition:background .2s;gap:16px}.platform-header:hover{background:rgba(91,155,213,.05)}
+.platform-header .p-name{font-size:16px;font-weight:600;color:#16467a}.platform-header .p-url{font-size:12px;color:#7b91a7;font-weight:400;margin-left:8px}.platform-header .p-info{display:flex;gap:14px;align-items:center;font-size:14px;color:#6a8aaa;flex-shrink:0}
+.p-badge{display:inline-block;font-size:13px;padding:2px 12px;border-radius:12px;font-weight:600}.p-badge.has-data{background:rgba(82,196,26,.1);color:#389e0d;border:1px solid rgba(82,196,26,.2)}.p-badge.no-data{background:rgba(180,190,200,.1);color:#8293a5;border:1px solid rgba(180,190,200,.25)}
+.platform-arrow{transition:transform .3s;color:#9aa9b9;font-size:18px}.platform-card.expanded .platform-arrow{transform:rotate(180deg)}.platform-body{display:none;padding:0 20px 16px}.platform-card.expanded .platform-body{display:block}
+.platform-table th{padding:8px 10px;font-size:13px}.platform-table td{padding:8px 10px}.no-data-msg{padding:16px;text-align:center;color:#8293a5;font-size:14px}.no-data-msg a{color:#2c6cb0}
+.footer{text-align:center;padding:24px 20px;color:#8293a5;font-size:13px;line-height:2;border-top:1px solid rgba(200,210,220,.35);margin-top:30px}.footer a{color:#3b6db5;text-decoration:none}.footer a:hover{text-decoration:underline}
 .hidden{display:none!important}
-@media(max-width:768px){
-.stats-bar{grid-template-columns:repeat(2,1fr)}
-.header h1{font-size:22px}
-.area-tabs{grid-template-columns:repeat(3,1fr);max-width:100%}
-.area-tab{font-size:14px}
-.sub-tabs{grid-template-columns:repeat(2,1fr)}
-}
+@media(max-width:1050px){.stats-bar{grid-template-columns:repeat(3,1fr)}.sub-tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.container{padding:14px 10px 28px}.header{padding:24px 14px}.header h1{font-size:22px}.header .subtitle{font-size:13px}.stats-bar{grid-template-columns:repeat(2,1fr);gap:10px}.area-tabs{grid-template-columns:repeat(3,1fr);max-width:100%;gap:8px}.area-tab{font-size:14px}.sub-tabs{grid-template-columns:repeat(2,1fr)}.data-section{padding:16px 10px}.platform-header{align-items:flex-start;padding:12px}.platform-header .p-url{display:block;margin:2px 0 0}.p-badge{font-size:11px;padding:2px 8px}.section-note{display:none}}
 </style>
 </head>
 <body>
 <div class="container">
-
-<div class="header">
+<header class="header">
 <h1>松溪县招中标信息汇总</h1>
-<div class="date-range">2026年08月17日 - 2026年08月25日</div>
-<div class="subtitle">数据来源：福建省政府采购网（南平公资中心）·中国政府采购网·千里马招标网·中国招标网·工采通·中国招标投标公共服务平台</div>
+<div class="date-range">2026年12月7日 — 2026年12月17日</div>
+<div class="subtitle">数据来源：福建省政府采购网（南平公资中心）· 中国政府采购网 · 中国招标网 · 千里马招标网 · 工采通 · 中国招标投标公共服务平台</div>
 <div class="meta-row">
-<span><span class="dot"></span>更新日期：2026-08-25 12:11</span>
-<span><span class="dot"></span>区域：松溪县</span>
-<span><span class="dot"></span>覆盖平台：6大平台</span>
+<span><span class="dot"></span>更新日期：2026-12-17 14:17</span>
+<span><span class="dot"></span>区域：福建省南平市松溪县</span>
+<span><span class="dot"></span>覆盖平台：6个</span>
 <span><span class="dot"></span>采集时间：每日10/12/16/18点</span>
 </div>
-</div>
+</header>
 
 <div class="stats-bar">
-<div class="stat-card s-total" onclick="filterStat('all')">
-<div class="stat-num">26</div>
-<div class="stat-label">项目总数</div>
-</div>
-<div class="stat-card s-tender" onclick="filterStat('tender')">
-<div class="stat-num">5</div>
-<div class="stat-label">招标公告</div>
-</div>
-<div class="stat-card s-win" onclick="filterStat('win')">
-<div class="stat-num">15</div>
-<div class="stat-label">中标结果</div>
-</div>
-<div class="stat-card s-other" onclick="filterStat('other')">
-<div class="stat-num">6</div>
-<div class="stat-label">其他公告</div>
-</div>
+<div class="stat-card s-total" onclick="filterStat('all')"><div class="stat-num">28</div><div class="stat-label">项目总数</div></div>
+<div class="stat-card s-tender" onclick="filterStat('tender')"><div class="stat-num">6</div><div class="stat-label">招标公告</div></div>
+<div class="stat-card s-win" onclick="filterStat('win')"><div class="stat-num">9</div><div class="stat-label">中标结果</div></div>
+<div class="stat-card s-contract" onclick="filterStat('contract')"><div class="stat-num">9</div><div class="stat-label">合同备案</div></div>
+<div class="stat-card s-other" onclick="filterStat('other')"><div class="stat-num">4</div><div class="stat-label">其他公告</div></div>
 </div>
 
-<div class="hint-box">
-点击项目名称可跳转至原网页查看详情。每条信息均标注了数据来源平台。页面分为「全部数据」「本周数据」和「上周数据」三个区域，每区域内含子分类Tab。每日10/12/16/18点自动采集并推送更新。
-</div>
+<div class="hint-box"><strong>提示：</strong>点击项目名称可跳转至原网页查看详情。每条信息均标注数据来源平台。页面分为「全部数据」「本周数据」和「上周数据」三个区域，每区域内含子分类Tab。每日10/12/16/18点自动采集并推送更新。跨平台同公告已去重，金额不明确时以“—”标示。</div>
 
 <div class="area-tabs">
-<div class="area-tab active" onclick="switchArea('all',event)">全部数据</div>
-<div class="area-tab" onclick="switchArea('thisweek',event)">本周</div>
-<div class="area-tab" onclick="switchArea('lastweek',event)">上周</div>
+<div class="area-tab active" data-area-tab="all" onclick="switchArea('all')">全部数据</div>
+<div class="area-tab" data-area-tab="thisweek" onclick="switchArea('thisweek')">本周</div>
+<div class="area-tab" data-area-tab="lastweek" onclick="switchArea('lastweek')">上周</div>
 </div>
 
-<!-- ============ 全部数据 ============ -->
-<div class="data-section" id="area-all">
-<div class="section-header">
-<div class="section-title">全部数据 <span class="badge">26</span></div>
-</div>
-<div class="sub-tabs" id="subtabs-all">
-<div class="sub-tab active" onclick="switchSubTab('all','all',event)">全部项目 <span class="tab-count">26</span></div>
-<div class="sub-tab" onclick="switchSubTab('all','tender',event)">招标公告 <span class="tab-count">5</span></div>
-<div class="sub-tab" onclick="switchSubTab('all','win',event)">中标结果 <span class="tab-count">15</span></div>
-<div class="sub-tab" onclick="switchSubTab('all','other',event)">其他公告 <span class="tab-count">6</span></div>
-</div>
+<section class="data-section" id="area-all"><div class="section-header"><div class="section-title"><span id="title-all"></span><span class="badge" id="badge-all">0</span></div><div class="section-note">统计期：上周完整7天＋本周截至今日</div></div><div class="sub-tabs" id="subtabs-all"></div><div class="table-wrap" id="table-all"></div></section>
+<section class="data-section hidden" id="area-thisweek"><div class="section-header"><div class="section-title"><span id="title-thisweek"></span><span class="badge" id="badge-thisweek">0</span></div><div class="section-note">本周：2026年12月14日—12月17日</div></div><div class="sub-tabs" id="subtabs-thisweek"></div><div class="table-wrap" id="table-thisweek"></div></section>
+<section class="data-section hidden" id="area-lastweek"><div class="section-header"><div class="section-title"><span id="title-lastweek"></span><span class="badge" id="badge-lastweek">0</span></div><div class="section-note">上周：2026年12月7日—12月13日</div></div><div class="sub-tabs" id="subtabs-lastweek"></div><div class="table-wrap" id="table-lastweek"></div></section>
 
-<div class="table-wrap" id="all-all">
-<table>
-<thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>招标人</th><th>中标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
-<tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260825/fa9d5ae7-434b-4dad-b27b-cc4644426928.html" target="_blank">松溪县三和园C区（启步区）工业污水处理厂项目区域减排方案编制服务</a></td><td><span class="tag tag-tender">招标公告</span></td><td>福建松溪开发区经营管理有限公司</td><td>—</td><td class="money">最高限价21万元</td><td>2026-08-25</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260824/792b8f55-a1fe-4435-aeb6-520212c59527.html" target="_blank">2026年松溪县农村供水保障工程--茶平乡中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建利洋建设有限公司</td><td class="money">146.54万元</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012004/20260824/5402b1a3-3fb2-48f7-92e4-65e2ab96b4de.html" target="_blank">县城投运营公司国有资产沿街店面招租中标结果公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">杜林、李胜珍、邱婷、张建</td><td class="money">48.55万元/年</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260824/96e9c8e1-2a07-44b8-ad9c-cfb0094541f2.html" target="_blank">茶平中心小学功能室及环形跑道等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平中心小学</td><td>—</td><td>—</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260821/becad0f8-3448-4cc4-875c-ea0a9d563092.html" target="_blank">松溪县第三中学学生宿舍楼改造项目投标邀请书</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">邀请招标</span></td><td>松溪县第三中学</td><td>—</td><td class="money">控制价109.39万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>6</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260821/ad227c1c-13fb-46bf-9f33-52886dece5ae.html" target="_blank">高屯自然村道路改造及林屯村基础设施提升工程中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县郑墩镇林屯村民委员会</td><td class="bidder">福建晋恒建设工程有限公司</td><td class="money">63.64万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>7</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260821/FJS-2001553202608218116638.html" target="_blank">松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">竞争性磋商</span></td><td>松溪县自然资源局</td><td class="bidder">福建省闽北地质工程勘察院</td><td class="money">79.80万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>8</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260820/08668038-9706-49da-97d8-9c33fbc76535.html" target="_blank">2026年松溪县农村供水保障工程 (旧县乡) 施工投标邀请书</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">邀请招标</span></td><td>松溪县旧县乡人民政府</td><td>—</td><td class="money">控制价167.19万元</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>9</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/49e7d72c-a297-4408-a406-245956e527b3.html" target="_blank">溪东中学运动场及宿舍楼等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县溪东中学</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>10</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/286f677d-ed85-45d5-bb44-45be402b89d3.html" target="_blank">渭田中学卫生间改造及新建南大门等工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县渭田中学</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>11</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/15f1c561-ca31-4a28-8c99-4e299412ec24.html" target="_blank">松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">福建鑫楷鼎建设工程有限公司</td><td class="money">1270.63万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>12</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/0c08f66d-4a48-4ab9-bdf1-aa07213bf850.html" target="_blank">松溪县老旧小区二期改造及配套基础设施提升工程--古城路片区环卫设施提升工程中标结果公告</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县住房和城乡建设局</td><td class="bidder">福建省湛盛建设工程有限公司</td><td class="money">36.18万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>13</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260820/11ab3d5b-bf91-4e3c-a669-948a03b51b12.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）流标公告</a></td><td><span class="tag tag-other">其他公告</span></td><td>松溪县供销社资产经营管理中心</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>14</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260814/e129b897-281c-497b-bfa1-3cac47858b4e.html" target="_blank">县城投运营公司国有资产沿街店面招租招标公告</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">招租</span></td><td>松溪县城市资产投资运营有限公司</td><td>—</td><td>—</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>15</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/d7da564b-53b4-448b-a392-22e0b4e60279.html" target="_blank">茶平乡惠民公共空间改造提升工程中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建省政东建设有限公司</td><td class="money">175.92万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>16</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/1d66a456-b8a5-47c4-8c12-db2995134209.html" target="_blank">松溪县红旗街片区棚户区改造项目—A、B地块（B地块）设计方案优化服务采购中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设发展有限公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">72.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>17</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/b478a3f2-273c-4107-99b4-8449d084e882.html" target="_blank">松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设综合开发公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">42.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>18</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260817/3e213e6e-5e1d-43d2-bcc4-779f64da0b9e.html" target="_blank">松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</a></td><td><span class="tag tag-tender">招标公告</span></td><td>松溪县城市建设综合开发公司</td><td>—</td><td class="money">最高限价72.41万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>19</td><td class="project-name"><a href="https://ggzy.np.gov.cn/npztb/qyzbxx/013004/20260818/bb5a278f-e471-41a3-824c-3d405c256512.html" target="_blank">松溪县三和循环经济产业园标准化厂房和基础设施提升项目—开闭所及高压室配电业扩工程中标候选人公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>国网福建省电力有限公司松溪县供电公司</td><td class="bidder">福建省南平闽延电力建设有限公司</td><td class="money">167.64万元</td><td>2026-08-18</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>20</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608147079991.html" target="_blank">松溪一中设施设备采购（实验室设备更新、班班通及课桌椅等）结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">询价</span></td><td>福建省松溪第一中学</td><td class="bidder">福州亨程鑫悦电子工程有限公司</td><td class="money">107.74万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>21</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608140672253.html" target="_blank">松溪一中设施设备采购（小型报告厅设备）结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">询价</span></td><td>福建省松溪第一中学</td><td class="bidder">南平市文野传媒有限公司</td><td class="money">68.61万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>22</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260814/f25de70b-d346-4d2b-b138-bfbc3338f61b.html" target="_blank">松溪县旧县乡下塅村农产品加工展销及电商融合项目中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>福建省松溪县旧县乡下塅村民委员会</td><td class="bidder">福建永向建设发展有限公司</td><td class="money">144.56万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>23</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260811/f2295b5e-1dcb-4a85-83b1-e5d283eb002b.html" target="_blank">松溪县郑墩镇张屯村际下岩角垅机耕路硬化项目（二次）合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县郑墩镇张屯村民委员会</td><td>—</td><td>—</td><td>2026-08-11</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>24</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260807/2d566e3d-8cc6-442b-8692-7c31e8a49f79.html" target="_blank">南平市松溪县"百年蔗"生态产品园区公共服务设施建设项目——一期—1#、4#监理（重新发布）中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设发展有限公司</td><td class="bidder">福建兴昌达建设有限公司</td><td class="money">12.40万元</td><td>2026-08-07</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>25</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260811/d92e103a-5f70-4793-86f4-0f7f148e7a03.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）招标公告</a></td><td><span class="tag tag-other">其他公告</span></td><td>松溪县供销社资产经营管理中心</td><td>—</td><td>—</td><td>2026-08-11</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>26</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260803/2cbcab5f-9778-4280-821a-58342c137e92.html" target="_blank">松溪县茶平供销社改造提升项目合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平供销社</td><td>—</td><td>—</td><td>2026-08-03</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-</tbody>
-</table>
-</div>
+<section class="platform-section">
+<div class="section-title">平台覆盖情况 <span class="badge">6</span></div>
+<div class="platform-card expanded" id="platform-fj"><div class="platform-header" onclick="togglePlatform('platform-fj')"><div class="p-name">福建省政府采购网（南平公资中心）<span class="p-url">ggzy.np.gov.cn/sx</span></div><div class="p-info"><span class="p-badge has-data">28条</span><span class="platform-arrow">⌄</span></div></div><div class="platform-body"><div class="table-wrap" id="platform-fj-table"></div></div></div>
+<div class="platform-card" id="platform-ccgp"><div class="platform-header" onclick="togglePlatform('platform-ccgp')"><div class="p-name">中国政府采购网<span class="p-url">ccgp.gov.cn</span></div><div class="p-info"><span class="p-badge has-data">4条同公告 · 0条新增</span><span class="platform-arrow">⌄</span></div></div><div class="platform-body"><div class="no-data-msg">以下4条与主站公告相同，已合并去重；链接指向中国政府采购网同公告页面。</div><div class="table-wrap" id="platform-ccgp-table"></div></div></div>
+<div class="platform-card" id="platform-chinabidding"><div class="platform-header" onclick="togglePlatform('platform-chinabidding')"><div class="p-name">中国招标网（采购与招标网）<span class="p-url">chinabidding.cn</span></div><div class="p-info"><span class="p-badge no-data">未检索到松溪独立数据</span><span class="platform-arrow">⌄</span></div></div><div class="platform-body"><div class="no-data-msg">本次检索未发现统计期内的松溪县独立新增公告。</div></div></div>
+<div class="platform-card" id="platform-qianlima"><div class="platform-header" onclick="togglePlatform('platform-qianlima')"><div class="p-name">千里马招标网<span class="p-url">qianlima.com</span></div><div class="p-info"><span class="p-badge no-data">0条独立新增</span><span class="platform-arrow">⌄</span></div></div><div class="platform-body"><div class="no-data-msg"><a href="https://www.qianlima.com/hot2830162/" target="_blank" rel="noopener noreferrer">松溪县政务招标信息聚合页</a>可见主站已收录公告，均已去重，未重复计入。</div></div></div>
+<div class="platform-card" id="platform-gongcaitong"><div class="platform-header" onclick="togglePlatform('platform-gongcaitong')"><div class="p-name">工采通电子招投标交易平台<span class="p-url">gongcaitong.cn</span></div><div class="p-info"><span class="p-badge no-data">未检索到松溪独立数据</span><span class="platform-arrow">⌄</span></div></div><div class="platform-body"><div class="no-data-msg">本次检索未发现统计期内的松溪县独立新增公告。</div></div></div>
+<div class="platform-card" id="platform-ceb"><div class="platform-header" onclick="togglePlatform('platform-ceb')"><div class="p-name">中国招标投标公共服务平台<span class="p-url">cebpubservice.com</span></div><div class="p-info"><span class="p-badge no-data">未检索到松溪独立数据</span><span class="platform-arrow">⌄</span></div></div><div class="platform-body"><div class="no-data-msg">本次检索未发现统计期内的松溪县独立新增公告。</div></div></div>
+</section>
 
-<div class="table-wrap hidden" id="all-tender">
-<table>
-<thead><tr><th>#</th><th>项目名称</th><th>招标方式</th><th>招标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
-<tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260825/fa9d5ae7-434b-4dad-b27b-cc4644426928.html" target="_blank">松溪县三和园C区（启步区）工业污水处理厂项目区域减排方案编制服务</a></td><td>公开采购</td><td>福建松溪开发区经营管理有限公司</td><td class="money">最高限价21万元</td><td>2026-08-25</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260821/becad0f8-3448-4cc4-875c-ea0a9d563092.html" target="_blank">松溪县第三中学学生宿舍楼改造项目投标邀请书</a></td><td>邀请招标</td><td>松溪县第三中学</td><td class="money">控制价109.39万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260820/08668038-9706-49da-97d8-9c33fbc76535.html" target="_blank">2026年松溪县农村供水保障工程 (旧县乡) 施工投标邀请书</a></td><td>邀请招标</td><td>松溪县旧县乡人民政府</td><td class="money">控制价167.19万元</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260817/3e213e6e-5e1d-43d2-bcc4-779f64da0b9e.html" target="_blank">松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</a></td><td>公开采购</td><td>松溪县城市建设综合开发公司</td><td class="money">最高限价72.41万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260814/e129b897-281c-497b-bfa1-3cac47858b4e.html" target="_blank">县城投运营公司国有资产沿街店面招租招标公告</a></td><td>公开招租</td><td>松溪县城市资产投资运营有限公司</td><td>—</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-</tbody>
-</table>
+<footer class="footer">
+<div>数据周期：2026年12月7日—12月17日　｜　生成时间：2026-12-17 14:17</div>
+<div>信息来源于公开发布平台，仅供工作参考；项目详情、后续变更及有效性以原公告为准。按公告URL及项目环节合并去重，同公告跨平台发布不重复计数。</div>
+<div>在线页面：<a href="https://seven87408.github.io/songxi-zhaobiao/" target="_blank" rel="noopener noreferrer">https://seven87408.github.io/songxi-zhaobiao/</a></div>
+</footer>
 </div>
-
-<div class="table-wrap hidden" id="all-win">
-<table>
-<thead><tr><th>#</th><th>项目名称</th><th>招标人</th><th>中标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
-<tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260824/792b8f55-a1fe-4435-aeb6-520212c59527.html" target="_blank">2026年松溪县农村供水保障工程--茶平乡中标公示</a></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建利洋建设有限公司</td><td class="money">146.54万元</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012004/20260824/5402b1a3-3fb2-48f7-92e4-65e2ab96b4de.html" target="_blank">县城投运营公司国有资产沿街店面招租中标结果公示</a></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">杜林、李胜珍、邱婷、张建</td><td class="money">48.55万元/年</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260821/ad227c1c-13fb-46bf-9f33-52886dece5ae.html" target="_blank">高屯自然村道路改造及林屯村基础设施提升工程中标公示</a></td><td>松溪县郑墩镇林屯村民委员会</td><td class="bidder">福建晋恒建设工程有限公司</td><td class="money">63.64万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260821/FJS-2001553202608218116638.html" target="_blank">松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</a></td><td>松溪县自然资源局</td><td class="bidder">福建省闽北地质工程勘察院</td><td class="money">79.80万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/15f1c561-ca31-4a28-8c99-4e299412ec24.html" target="_blank">松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</a></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">福建鑫楷鼎建设工程有限公司</td><td class="money">1270.63万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>6</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/0c08f66d-4a48-4ab9-bdf1-aa07213bf850.html" target="_blank">松溪县老旧小区二期改造及配套基础设施提升工程--古城路片区环卫设施提升工程中标结果公告</a></td><td>松溪县住房和城乡建设局</td><td class="bidder">福建省湛盛建设工程有限公司</td><td class="money">36.18万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>7</td><td class="project-name"><a href="https://ggzy.np.gov.cn/npztb/qyzbxx/013004/20260818/bb5a278f-e471-41a3-824c-3d405c256512.html" target="_blank">松溪县三和循环经济产业园标准化厂房和基础设施提升项目—开闭所及高压室配电业扩工程中标候选人公示</a></td><td>国网福建省电力有限公司松溪县供电公司</td><td class="bidder">福建省南平闽延电力建设有限公司</td><td class="money">167.64万元</td><td>2026-08-18</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>8</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/d7da564b-53b4-448b-a392-22e0b4e60279.html" target="_blank">茶平乡惠民公共空间改造提升工程中标公示</a></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建省政东建设有限公司</td><td class="money">175.92万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>9</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/1d66a456-b8a5-47c4-8c12-db2995134209.html" target="_blank">松溪县红旗街片区棚户区改造项目—A、B地块（B地块）设计方案优化服务采购中标公示</a></td><td>松溪县城市建设发展有限公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">72.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>10</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/b478a3f2-273c-4107-99b4-8449d084e882.html" target="_blank">松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</a></td><td>松溪县城市建设综合开发公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">42.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>11</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608147079991.html" target="_blank">松溪一中设施设备采购（实验室设备更新、班班通及课桌椅等）结果公告</a></td><td>福建省松溪第一中学</td><td class="bidder">福州亨程鑫悦电子工程有限公司</td><td class="money">107.74万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>12</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608140672253.html" target="_blank">松溪一中设施设备采购（小型报告厅设备）结果公告</a></td><td>福建省松溪第一中学</td><td class="bidder">南平市文野传媒有限公司</td><td class="money">68.61万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>13</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260814/f25de70b-d346-4d2b-b138-bfbc3338f61b.html" target="_blank">松溪县旧县乡下塅村农产品加工展销及电商融合项目中标公示</a></td><td>福建省松溪县旧县乡下塅村民委员会</td><td class="bidder">福建永向建设发展有限公司</td><td class="money">144.56万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>14</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260807/2d566e3d-8cc6-442b-8692-7c31e8a49f79.html" target="_blank">南平市松溪县"百年蔗"生态产品园区公共服务设施建设项目——一期—1#、4#监理（重新发布）中标公示</a></td><td>松溪县城市建设发展有限公司</td><td class="bidder">福建兴昌达建设有限公司</td><td class="money">12.40万元</td><td>2026-08-07</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>15</td><td class="project-name"><span class="no-link">松溪县医院血透耗材及服务采购项目中标公告</span></td><td>松溪县医院</td><td class="bidder">（略）</td><td class="money">下浮率20%</td><td>2026-08-17</td><td><span class="source-tag s-ccgp">中国招标网</span></td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="table-wrap hidden" id="all-other">
-<table>
-<thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>招标人</th><th>日期</th><th>来源</th></tr></thead>
-<tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260824/96e9c8e1-2a07-44b8-ad9c-cfb0094541f2.html" target="_blank">茶平中心小学功能室及环形跑道等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平中心小学</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/49e7d72c-a297-4408-a406-245956e527b3.html" target="_blank">溪东中学运动场及宿舍楼等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县溪东中学</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/286f677d-ed85-45d5-bb44-45be402b89d3.html" target="_blank">渭田中学卫生间改造及新建南大门等工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县渭田中学</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260820/11ab3d5b-bf91-4e3c-a669-948a03b51b12.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）流标公告</a></td><td><span class="tag tag-other">其他公告</span></td><td>松溪县供销社资产经营管理中心</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260811/f2295b5e-1dcb-4a85-83b1-e5d283eb002b.html" target="_blank">松溪县郑墩镇张屯村际下岩角垅机耕路硬化项目（二次）合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县郑墩镇张屯村民委员会</td><td>2026-08-11</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>6</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260803/2cbcab5f-9778-4280-821a-58342c137e92.html" target="_blank">松溪县茶平供销社改造提升项目合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平供销社</td><td>2026-08-03</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-</tbody>
-</table>
-</div>
-
-</div>
-
-<!-- ============ 本周 ============ -->
-<div class="data-section hidden" id="area-thisweek">
-<div class="section-header">
-<div class="section-title">本周数据（8月24日-25日） <span class="badge">4</span></div>
-</div>
-<div class="sub-tabs" id="subtabs-thisweek">
-<div class="sub-tab active" onclick="switchSubTab('thisweek','all',event)">全部项目 <span class="tab-count">4</span></div>
-<div class="sub-tab" onclick="switchSubTab('thisweek','tender',event)">招标公告 <span class="tab-count">1</span></div>
-<div class="sub-tab" onclick="switchSubTab('thisweek','win',event)">中标结果 <span class="tab-count">2</span></div>
-<div class="sub-tab" onclick="switchSubTab('thisweek','other',event)">其他公告 <span class="tab-count">1</span></div>
-</div>
-
-<div class="table-wrap" id="thisweek-all">
-<table>
-<thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>招标人</th><th>中标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
-<tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260825/fa9d5ae7-434b-4dad-b27b-cc4644426928.html" target="_blank">松溪县三和园C区（启步区）工业污水处理厂项目区域减排方案编制服务</a></td><td><span class="tag tag-tender">招标公告</span></td><td>福建松溪开发区经营管理有限公司</td><td>—</td><td class="money">最高限价21万元</td><td>2026-08-25</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260824/792b8f55-a1fe-4435-aeb6-520212c59527.html" target="_blank">2026年松溪县农村供水保障工程--茶平乡中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建利洋建设有限公司</td><td class="money">146.54万元</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012004/20260824/5402b1a3-3fb2-48f7-92e4-65e2ab96b4de.html" target="_blank">县城投运营公司国有资产沿街店面招租中标结果公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">杜林、李胜珍、邱婷、张建</td><td class="money">48.55万元/年</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260824/96e9c8e1-2a07-44b8-ad9c-cfb0094541f2.html" target="_blank">茶平中心小学功能室及环形跑道等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平中心小学</td><td>—</td><td>—</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="table-wrap hidden" id="thisweek-tender">
-<table>
-<thead><tr><th>#</th><th>项目名称</th><th>招标方式</th><th>招标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
-<tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260825/fa9d5ae7-434b-4dad-b27b-cc4644426928.html" target="_blank">松溪县三和园C区（启步区）工业污水处理厂项目区域减排方案编制服务</a></td><td>公开采购</td><td>福建松溪开发区经营管理有限公司</td><td class="money">最高限价21万元</td><td>2026-08-25</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="table-wrap hidden" id="thisweek-win">
-<table>
-<thead><tr><th>#</th><th>项目名称</th><th>招标人</th><th>中标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
-<tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260824/792b8f55-a1fe-4435-aeb6-520212c59527.html" target="_blank">2026年松溪县农村供水保障工程--茶平乡中标公示</a></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建利洋建设有限公司</td><td class="money">146.54万元</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012004/20260824/5402b1a3-3fb2-48f7-92e4-65e2ab96b4de.html" target="_blank">县城投运营公司国有资产沿街店面招租中标结果公示</a></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">杜林、李胜珍、邱婷、张建</td><td class="money">48.55万元/年</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="table-wrap hidden" id="thisweek-other">
-<table>
-<thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>招标人</th><th>日期</th><th>来源</th></tr></thead>
-<tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260824/96e9c8e1-2a07-44b8-ad9c-cfb0094541f2.html" target="_blank">茶平中心小学功能室及环形跑道等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平中心小学</td><td>2026-08-24</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-</tbody>
-</table>
-</div>
-
-</div>
-
-<!-- ============ 上周 ============ -->
-<div class="data-section hidden" id="area-lastweek">
-<div class="section-header">
-<div class="section-title">上周数据（8月17日-23日） <span class="badge">22</span></div>
-</div>
-<div class="sub-tabs" id="subtabs-lastweek">
-<div class="sub-tab active" onclick="switchSubTab('lastweek','all',event)">全部项目 <span class="tab-count">22</span></div>
-<div class="sub-tab" onclick="switchSubTab('lastweek','tender',event)">招标公告 <span class="tab-count">4</span></div>
-<div class="sub-tab" onclick="switchSubTab('lastweek','win',event)">中标结果 <span class="tab-count">13</span></div>
-<div class="sub-tab" onclick="switchSubTab('lastweek','other',event)">其他公告 <span class="tab-count">5</span></div>
-</div>
-
-<div class="table-wrap" id="lastweek-all">
-<table>
-<thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>招标人</th><th>中标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
-<tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260821/becad0f8-3448-4cc4-875c-ea0a9d563092.html" target="_blank">松溪县第三中学学生宿舍楼改造项目投标邀请书</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">邀请招标</span></td><td>松溪县第三中学</td><td>—</td><td class="money">控制价109.39万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260821/ad227c1c-13fb-46bf-9f33-52886dece5ae.html" target="_blank">高屯自然村道路改造及林屯村基础设施提升工程中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县郑墩镇林屯村民委员会</td><td class="bidder">福建晋恒建设工程有限公司</td><td class="money">63.64万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260821/FJS-2001553202608218116638.html" target="_blank">松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">竞争性磋商</span></td><td>松溪县自然资源局</td><td class="bidder">福建省闽北地质工程勘察院</td><td class="money">79.80万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260820/08668038-9706-49da-97d8-9c33fbc76535.html" target="_blank">2026年松溪县农村供水保障工程 (旧县乡) 施工投标邀请书</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">邀请招标</span></td><td>松溪县旧县乡人民政府</td><td>—</td><td class="money">控制价167.19万元</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/49e7d72c-a297-4408-a406-245956e527b3.html" target="_blank">溪东中学运动场及宿舍楼等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县溪东中学</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>6</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/286f677d-ed85-45d5-bb44-45be402b89d3.html" target="_blank">渭田中学卫生间改造及新建南大门等工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县渭田中学</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>7</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260820/11ab3d5b-bf91-4e3c-a669-948a03b51b12.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）流标公告</a></td><td><span class="tag tag-other">其他公告</span></td><td>松溪县供销社资产经营管理中心</td><td>—</td><td>—</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>8</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/15f1c561-ca31-4a28-8c99-4e299412ec24.html" target="_blank">松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">福建鑫楷鼎建设工程有限公司</td><td class="money">1270.63万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>9</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/0c08f66d-4a48-4ab9-bdf1-aa07213bf850.html" target="_blank">松溪县老旧小区二期改造及配套基础设施提升工程--古城路片区环卫设施提升工程中标结果公告</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县住房和城乡建设局</td><td class="bidder">福建省湛盛建设工程有限公司</td><td class="money">36.18万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>10</td><td class="project-name"><a href="https://ggzy.np.gov.cn/npztb/qyzbxx/013004/20260818/bb5a278f-e471-41a3-824c-3d405c256512.html" target="_blank">松溪县三和循环经济产业园标准化厂房和基础设施提升项目—开闭所及高压室配电业扩工程中标候选人公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>国网福建省电力有限公司松溪县供电公司</td><td class="bidder">福建省南平闽延电力建设有限公司</td><td class="money">167.64万元</td><td>2026-08-18</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>11</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/d7da564b-53b4-448b-a392-22e0b4e60279.html" target="_blank">茶平乡惠民公共空间改造提升工程中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建省政东建设有限公司</td><td class="money">175.92万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>12</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/1d66a456-b8a5-47c4-8c12-db2995134209.html" target="_blank">松溪县红旗街片区棚户区改造项目—A、B地块（B地块）设计方案优化服务采购中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设发展有限公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">72.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>13</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/b478a3f2-273c-4107-99b4-8449d084e882.html" target="_blank">松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设综合开发公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">42.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>14</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260817/3e213e6e-5e1d-43d2-bcc4-779f64da0b9e.html" target="_blank">松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</a></td><td><span class="tag tag-tender">招标公告</span></td><td>松溪县城市建设综合开发公司</td><td>—</td><td class="money">最高限价72.41万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>15</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608147079991.html" target="_blank">松溪一中设施设备采购（实验室设备更新、班班通及课桌椅等）结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">询价</span></td><td>福建省松溪第一中学</td><td class="bidder">福州亨程鑫悦电子工程有限公司</td><td class="money">107.74万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>16</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608140672253.html" target="_blank">松溪一中设施设备采购（小型报告厅设备）结果公告</a></td><td><span class="tag tag-win">中标结果</span><span class="subtype">询价</span></td><td>福建省松溪第一中学</td><td class="bidder">南平市文野传媒有限公司</td><td class="money">68.61万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>17</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260814/f25de70b-d346-4d2b-b138-bfbc3338f61b.html" target="_blank">松溪县旧县乡下塅村农产品加工展销及电商融合项目中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>福建省松溪县旧县乡下塅村民委员会</td><td class="bidder">福建永向建设发展有限公司</td><td class="money">144.56万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>18</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260814/e129b897-281c-497b-bfa1-3cac47858b4e.html" target="_blank">县城投运营公司国有资产沿街店面招租招标公告</a></td><td><span class="tag tag-tender">招标公告</span><span class="subtype">招租</span></td><td>松溪县城市资产投资运营有限公司</td><td>—</td><td>—</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>19</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260811/f2295b5e-1dcb-4a85-83b1-e5d283eb002b.html" target="_blank">松溪县郑墩镇张屯村际下岩角垅机耕路硬化项目（二次）合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县郑墩镇张屯村民委员会</td><td>—</td><td>—</td><td>2026-08-11</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>20</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260811/d92e103a-5f70-4793-86f4-0f7f148e7a03.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）招标公告</a></td><td><span class="tag tag-other">其他公告</span></td><td>松溪县供销社资产经营管理中心</td><td>—</td><td>—</td><td>2026-08-11</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>21</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260807/2d566e3d-8cc6-442b-8692-7c31e8a49f79.html" target="_blank">南平市松溪县"百年蔗"生态产品园区公共服务设施建设项目——一期—1#、4#监理（重新发布）中标公示</a></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县城市建设发展有限公司</td><td class="bidder">福建兴昌达建设有限公司</td><td class="money">12.40万元</td><td>2026-08-07</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>22</td><td class="project-name"><span class="no-link">松溪县医院血透耗材及服务采购项目中标公告</span></td><td><span class="tag tag-win">中标结果</span></td><td>松溪县医院</td><td class="bidder">（略）</td><td class="money">下浮率20%</td><td>2026-08-17</td><td><span class="source-tag s-ccgp">中国招标网</span></td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="table-wrap hidden" id="lastweek-tender">
-<table>
-<thead><tr><th>#</th><th>项目名称</th><th>招标方式</th><th>招标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
-<tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260821/becad0f8-3448-4cc4-875c-ea0a9d563092.html" target="_blank">松溪县第三中学学生宿舍楼改造项目投标邀请书</a></td><td>邀请招标</td><td>松溪县第三中学</td><td class="money">控制价109.39万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260820/08668038-9706-49da-97d8-9c33fbc76535.html" target="_blank">2026年松溪县农村供水保障工程 (旧县乡) 施工投标邀请书</a></td><td>邀请招标</td><td>松溪县旧县乡人民政府</td><td class="money">控制价167.19万元</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013001/20260817/3e213e6e-5e1d-43d2-bcc4-779f64da0b9e.html" target="_blank">松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</a></td><td>公开采购</td><td>松溪县城市建设综合开发公司</td><td class="money">最高限价72.41万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260814/e129b897-281c-497b-bfa1-3cac47858b4e.html" target="_blank">县城投运营公司国有资产沿街店面招租招标公告</a></td><td>公开招租</td><td>松溪县城市资产投资运营有限公司</td><td>—</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="table-wrap hidden" id="lastweek-win">
-<table>
-<thead><tr><th>#</th><th>项目名称</th><th>招标人</th><th>中标人</th><th>金额</th><th>日期</th><th>来源</th></tr></thead>
-<tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260821/ad227c1c-13fb-46bf-9f33-52886dece5ae.html" target="_blank">高屯自然村道路改造及林屯村基础设施提升工程中标公示</a></td><td>松溪县郑墩镇林屯村民委员会</td><td class="bidder">福建晋恒建设工程有限公司</td><td class="money">63.64万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260821/FJS-2001553202608218116638.html" target="_blank">松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</a></td><td>松溪县自然资源局</td><td class="bidder">福建省闽北地质工程勘察院</td><td class="money">79.80万元</td><td>2026-08-21</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/15f1c561-ca31-4a28-8c99-4e299412ec24.html" target="_blank">松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</a></td><td>松溪县城市资产投资运营有限公司</td><td class="bidder">福建鑫楷鼎建设工程有限公司</td><td class="money">1270.63万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/jsgc/010005/20260819/0c08f66d-4a48-4ab9-bdf1-aa07213bf850.html" target="_blank">松溪县老旧小区二期改造及配套基础设施提升工程--古城路片区环卫设施提升工程中标结果公告</a></td><td>松溪县住房和城乡建设局</td><td class="bidder">福建省湛盛建设工程有限公司</td><td class="money">36.18万元</td><td>2026-08-19</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/npztb/qyzbxx/013004/20260818/bb5a278f-e471-41a3-824c-3d405c256512.html" target="_blank">松溪县三和循环经济产业园标准化厂房和基础设施提升项目—开闭所及高压室配电业扩工程中标候选人公示</a></td><td>国网福建省电力有限公司松溪县供电公司</td><td class="bidder">福建省南平闽延电力建设有限公司</td><td class="money">167.64万元</td><td>2026-08-18</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>6</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/d7da564b-53b4-448b-a392-22e0b4e60279.html" target="_blank">茶平乡惠民公共空间改造提升工程中标公示</a></td><td>松溪县茶平乡人民政府</td><td class="bidder">福建省政东建设有限公司</td><td class="money">175.92万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>7</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/1d66a456-b8a5-47c4-8c12-db2995134209.html" target="_blank">松溪县红旗街片区棚户区改造项目—A、B地块（B地块）设计方案优化服务采购中标公示</a></td><td>松溪县城市建设发展有限公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">72.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>8</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260817/b478a3f2-273c-4107-99b4-8449d084e882.html" target="_blank">松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</a></td><td>松溪县城市建设综合开发公司</td><td class="bidder">天津大学建筑设计规划研究总院有限公司</td><td class="money">42.00万元</td><td>2026-08-17</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>9</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608147079991.html" target="_blank">松溪一中设施设备采购（实验室设备更新、班班通及课桌椅等）结果公告</a></td><td>福建省松溪第一中学</td><td class="bidder">福州亨程鑫悦电子工程有限公司</td><td class="money">107.74万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>10</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/zfjzcg/009003/20260814/FJS-2001553202608140672253.html" target="_blank">松溪一中设施设备采购（小型报告厅设备）结果公告</a></td><td>福建省松溪第一中学</td><td class="bidder">南平市文野传媒有限公司</td><td class="money">68.61万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>11</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260814/f25de70b-d346-4d2b-b138-bfbc3338f61b.html" target="_blank">松溪县旧县乡下塅村农产品加工展销及电商融合项目中标公示</a></td><td>福建省松溪县旧县乡下塅村民委员会</td><td class="bidder">福建永向建设发展有限公司</td><td class="money">144.56万元</td><td>2026-08-14</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>12</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/qyzbxx/013005/20260807/2d566e3d-8cc6-442b-8692-7c31e8a49f79.html" target="_blank">南平市松溪县"百年蔗"生态产品园区公共服务设施建设项目——一期—1#、4#监理（重新发布）中标公示</a></td><td>松溪县城市建设发展有限公司</td><td class="bidder">福建兴昌达建设有限公司</td><td class="money">12.40万元</td><td>2026-08-07</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>13</td><td class="project-name"><span class="no-link">松溪县医院血透耗材及服务采购项目中标公告</span></td><td>松溪县医院</td><td class="bidder">（略）</td><td class="money">下浮率20%</td><td>2026-08-17</td><td><span class="source-tag s-ccgp">中国招标网</span></td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="table-wrap hidden" id="lastweek-other">
-<table>
-<thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>招标人</th><th>日期</th><th>来源</th></tr></thead>
-<tbody>
-<tr><td>1</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/49e7d72c-a297-4408-a406-245956e527b3.html" target="_blank">溪东中学运动场及宿舍楼等改造工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县溪东中学</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>2</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260820/286f677d-ed85-45d5-bb44-45be402b89d3.html" target="_blank">渭田中学卫生间改造及新建南大门等工程合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县渭田中学</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>3</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012002/20260820/11ab3d5b-bf91-4e3c-a669-948a03b51b12.html" target="_blank">松溪县供销社资产经营管理中心解放街土产公司门市二楼店面招租（四次）流标公告</a></td><td><span class="tag tag-other">其他公告</span></td><td>松溪县供销社资产经营管理中心</td><td>2026-08-20</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>4</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260811/f2295b5e-1dcb-4a85-83b1-e5d283eb002b.html" target="_blank">松溪县郑墩镇张屯村际下岩角垅机耕路硬化项目（二次）合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县郑墩镇张屯村民委员会</td><td>2026-08-11</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-<tr><td>5</td><td class="project-name"><a href="https://ggzy.np.gov.cn/sx/gycqjy/012007/20260803/2cbcab5f-9778-4280-821a-58342c137e92.html" target="_blank">松溪县茶平供销社改造提升项目合同公示</a></td><td><span class="tag tag-contract">合同备案</span></td><td>松溪县茶平供销社</td><td>2026-08-03</td><td><span class="source-tag s-fjzfcg">福建政府采购网</span></td></tr>
-</tbody>
-</table>
-</div>
-
-</div>
-
-<!-- ============ 六大平台采集覆盖区 ============ -->
-<div class="platform-section">
-<div class="section-title">六大平台采集覆盖区</div>
-
-<div class="platform-card" id="platform-1">
-<div class="platform-header" onclick="togglePlatform('platform-1')">
-<span class="p-name">福建省政府采购网（南平公资中心）</span>
-<div class="p-info"><span class="p-badge has-data">25条</span><span class="platform-arrow">&#9660;</span></div>
-</div>
-<div class="platform-body">
-<table class="platform-table">
-<thead><tr><th>序号</th><th>项目名称</th><th>类型</th><th>日期</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>松溪县三和园C区（启步区）工业污水处理厂项目区域减排方案编制服务</td><td>招标公告</td><td>2026-08-25</td></tr>
-<tr><td>2</td><td>2026年松溪县农村供水保障工程--茶平乡中标公示</td><td>中标结果</td><td>2026-08-24</td></tr>
-<tr><td>3</td><td>县城投运营公司国有资产沿街店面招租中标结果公示</td><td>中标结果</td><td>2026-08-24</td></tr>
-<tr><td>4</td><td>茶平中心小学功能室及环形跑道等改造工程合同公示</td><td>合同备案</td><td>2026-08-24</td></tr>
-<tr><td>5</td><td>松溪县第三中学学生宿舍楼改造项目投标邀请书</td><td>招标公告</td><td>2026-08-21</td></tr>
-<tr><td>6</td><td>高屯自然村道路改造及林屯村基础设施提升工程中标公示</td><td>中标结果</td><td>2026-08-21</td></tr>
-<tr><td>7</td><td>松溪县地质灾害隐患点和风险区更新调查项目技术服务结果公告</td><td>中标结果</td><td>2026-08-21</td></tr>
-<tr><td>8</td><td>2026年松溪县农村供水保障工程 (旧县乡) 施工投标邀请书</td><td>招标公告</td><td>2026-08-20</td></tr>
-<tr><td>9</td><td>溪东中学运动场及宿舍楼等改造工程合同公示</td><td>合同备案</td><td>2026-08-20</td></tr>
-<tr><td>10</td><td>渭田中学卫生间改造及新建南大门等工程合同公示</td><td>合同备案</td><td>2026-08-20</td></tr>
-<tr><td>11</td><td>松溪县供销社门市二楼店面招租（四次）流标公告</td><td>其他公告</td><td>2026-08-20</td></tr>
-<tr><td>12</td><td>松溪县新铺溪流域水生态环境综合治理工程项目-（二期）中标结果公告</td><td>中标结果</td><td>2026-08-19</td></tr>
-<tr><td>13</td><td>松溪县老旧小区二期改造--古城路片区环卫设施提升工程中标结果公告</td><td>中标结果</td><td>2026-08-19</td></tr>
-<tr><td>14</td><td>松溪县三和循环经济产业园--开闭所及高压室配电业扩工程中标候选人公示</td><td>中标结果</td><td>2026-08-18</td></tr>
-<tr><td>15</td><td>茶平乡惠民公共空间改造提升工程中标公示</td><td>中标结果</td><td>2026-08-17</td></tr>
-<tr><td>16</td><td>松溪县红旗街片区棚户区改造项目B地块设计方案优化服务采购中标公示</td><td>中标结果</td><td>2026-08-17</td></tr>
-<tr><td>17</td><td>松溪县重点村庄生活污水提升治理项目（一期）设计方案优化服务采购中标公示</td><td>中标结果</td><td>2026-08-17</td></tr>
-<tr><td>18</td><td>松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）</td><td>招标公告</td><td>2026-08-17</td></tr>
-<tr><td>19</td><td>松溪一中设施设备采购（实验室设备更新、班班通及课桌椅等）结果公告</td><td>中标结果</td><td>2026-08-14</td></tr>
-<tr><td>20</td><td>松溪一中设施设备采购（小型报告厅设备）结果公告</td><td>中标结果</td><td>2026-08-14</td></tr>
-<tr><td>21</td><td>松溪县旧县乡下塅村农产品加工展销及电商融合项目中标公示</td><td>中标结果</td><td>2026-08-14</td></tr>
-<tr><td>22</td><td>县城投运营公司国有资产沿街店面招租招标公告</td><td>招标公告</td><td>2026-08-14</td></tr>
-<tr><td>23</td><td>松溪县郑墩镇张屯村际下岩角垅机耕路硬化项目（二次）合同公示</td><td>合同备案</td><td>2026-08-11</td></tr>
-<tr><td>24</td><td>松溪县供销社门市二楼店面招租（四次）招标公告</td><td>其他公告</td><td>2026-08-11</td></tr>
-<tr><td>25</td><td>松溪县茶平供销社改造提升项目合同公示</td><td>合同备案</td><td>2026-08-03</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-
-<div class="platform-card" id="platform-2">
-<div class="platform-header" onclick="togglePlatform('platform-2')">
-<span class="p-name">中国政府采购网</span>
-<div class="p-info"><span class="p-badge no-data">0条</span><span class="platform-arrow">&#9660;</span></div>
-</div>
-<div class="platform-body">
-<div class="no-data-msg">与福建省政府采购网（主数据源）同步，无松溪独立数据</div>
-</div>
-</div>
-
-<div class="platform-card" id="platform-3">
-<div class="platform-header" onclick="togglePlatform('platform-3')">
-<span class="p-name">千里马招标网</span>
-<div class="p-info"><span class="p-badge no-data">0条</span><span class="platform-arrow">&#9660;</span></div>
-</div>
-<div class="platform-body">
-<div class="no-data-msg">未检索到松溪独立数据</div>
-</div>
-</div>
-
-<div class="platform-card" id="platform-4">
-<div class="platform-header" onclick="togglePlatform('platform-4')">
-<span class="p-name">中国招标网</span>
-<div class="p-info"><span class="p-badge has-data">1条</span><span class="platform-arrow">&#9660;</span></div>
-</div>
-<div class="platform-body">
-<table class="platform-table">
-<thead><tr><th>序号</th><th>项目名称</th><th>类型</th><th>日期</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>松溪县医院血透耗材及服务采购项目中标公告</td><td>中标结果</td><td>2026-08-17</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-
-<div class="platform-card" id="platform-5">
-<div class="platform-header" onclick="togglePlatform('platform-5')">
-<span class="p-name">工采通电子招投标交易平台</span>
-<div class="p-info"><span class="p-badge no-data">0条</span><span class="platform-arrow">&#9660;</span></div>
-</div>
-<div class="platform-body">
-<div class="no-data-msg">数据来自南平公资中心聚合，无松溪独立数据</div>
-</div>
-</div>
-
-<div class="platform-card" id="platform-6">
-<div class="platform-header" onclick="togglePlatform('platform-6')">
-<span class="p-name">中国招标投标公共服务平台</span>
-<div class="p-info"><span class="p-badge no-data">0条</span><span class="platform-arrow">&#9660;</span></div>
-</div>
-<div class="platform-body">
-<div class="no-data-msg">聚焦省级及以上项目，县级项目极少收录，未检索到松溪独立数据</div>
-</div>
-</div>
-
-</div>
-
-<div class="footer">
-<p>数据周期：2026年8月17日 - 2026年8月25日 | 生成时间：2026-08-25 12:11</p>
-<p>数据来源：福建省政府采购网（南平公资中心）、中国政府采购网、千里马招标网、中国招标网、工采通、中国招标投标公共服务平台</p>
-<p>采集频率：每日10/12/16/18点自动采集并推送更新</p>
-<p>页面地址：<a href="https://seven87408.github.io/songxi-zhaobiao/" target="_blank">https://seven87408.github.io/songxi-zhaobiao/</a></p>
-<p>免责声明：本页面数据由自动采集程序汇总整理，仅供参考，具体信息以各平台原始公告为准。</p>
-</div>
-
-</div>
-
+<noscript><div style="padding:20px;text-align:center">请启用JavaScript以查看分类数据表。</div></noscript>
 <script>
-function switchArea(area,e){
-document.querySelectorAll('.area-tab').forEach(function(t){t.classList.remove('active')});
-e.target.classList.add('active');
-document.querySelectorAll('.data-section').forEach(function(s){s.classList.add('hidden')});
-document.getElementById('area-'+area).classList.remove('hidden');
+const records = [
+{id:1,title:'松溪县红旗街片区棚户区改造项目——A、B地块-（A地块）10KV配电（一户一表）工程',type:'tender',category:'工程建设',issuer:'松溪县强村振兴投资发展有限公司',bidder:'—',amount:'最高限价5,248,499元',date:'2026-12-17',subtype:'公开招标',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013001/20261217/59c1a5d2-c6ff-47a4-a140-8ead13c2c02d.html'},
+{id:2,title:'松溪县祖墩乡基 础设施建设项目合同公示',type:'contract',category:'工程建设',issuer:'松溪县祖墩乡人民政府',bidder:'福建鑫禹水利建设有限公司',amount:'—',date:'2026-12-17',subtype:'合同公示',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013007/20261217/e7d8e040-8ac5-4ac5-8a85-3b5260a9654c.html'},
+{id:3,title:'渭田镇集镇改造提升建设项目合同公示',type:'contract',category:'工程建设',issuer:'松溪县渭田镇人民政府',bidder:'福建鑫禹水利建设有限公司',amount:'—',date:'2026-12-17',subtype:'合同公示',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013007/20261217/aaa67abf-d330-4e40-9b94-663a4fec72b8.html'},
+{id:4,title:'松溪县总医院县直三家医院Pacs系统升级改造项目结果公告（采购包1）',type:'win',category:'政府采购',issuer:'松溪县总医院',bidder:'福建鑫捷迅信息科技有限公司',amount:'107.00万元',date:'2026-12-16',subtype:'单一来源',url:'https://ggzy.np.gov.cn/sx/zfjzcg/009003/20261216/FJS-2001553202612166323684.html'},
+{id:5,title:'松溪县三农产业孵化基地项目（二期）（工程总承包+）(答疑纪要)',type:'other',category:'工程建设',issuer:'福建松溪开发区经营管理有限公司',bidder:'—',amount:'—',date:'2026-12-16',subtype:'答疑纪要',url:'https://ggzy.np.gov.cn/sx/jsgc/010003/20261216/39458c73-9de5-4060-8070-409990f24368.html'},
+{id:6,title:'松溪县河东乡基层文化阵地改造提升项目',type:'tender',category:'工程建设',issuer:'松溪县河东乡人民政府',bidder:'—',amount:'最高限价2,047,658元',date:'2026-12-15',subtype:'邀请招标',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013001/20261215/3bc59f0a-3558-42d1-9a76-cbdd77becc73.html'},
+{id:7,title:'松溪县红旗街片区棚户区改造项目—A、B地块（B地块）设计方案优化服务采购合同公示',type:'contract',category:'工程建设',issuer:'松溪县强村振兴投资发展有限公司',bidder:'天津大学建筑设计规划研究总院有限公司',amount:'—',date:'2026-12-15',subtype:'合同公示',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013007/20261215/85c2e55c-9425-4e36-8865-471bc159bb4e.html'},
+{id:8,title:'松溪县三和循环经济产业园标准化厂房和基础设施提升项目一一标准化厂房二期(3#、4#、5#、6#厂房、综合楼)及附属工程建筑消防设施检测合同公示',type:'contract',category:'工程建设',issuer:'福建松溪开发区经营管理有限公司',bidder:'福建融汇众凯科技有限公司',amount:'—',date:'2026-12-15',subtype:'合同公示',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013007/20261215/048e8435-ac01-4ec4-9eb7-a5d5248cadcc.html'},
+{id:9,title:'松溪县三农产业孵化基地项目（一期）消防检测合同公示',type:'contract',category:'工程建设',issuer:'福建松溪开发区经营管理有限公司',bidder:'福建平合工程技术服务有限公司',amount:'—',date:'2026-12-15',subtype:'合同公示',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013007/20261215/9d0af013-776a-42b4-a2d3-e650096465d6.html'},
+{id:10,title:'松溪县中医院医疗设备购置项目(二次)结果公告（采购包1）',type:'win',category:'政府采购',issuer:'松溪县中医院',bidder:'福建省科学器材进出口有限公司',amount:'108.00万元',date:'2026-12-15',subtype:'结果公告',url:'https://ggzy.np.gov.cn/sx/zfjzcg/009003/20261215/FJS-2001553202612154333097.html'},
+{id:11,title:'松溪县中医院医疗设备购置项目(二次)结果更正公告（第一次）',type:'other',category:'政府采购',issuer:'松溪县中医院',bidder:'福建省科学器材进出口有限公司',amount:'108.00万元',date:'2026-12-15',subtype:'结果更正',url:'https://ggzy.np.gov.cn/sx/zfjzcg/009004/20261215/FJS-2001552202612154162278.html'},
+{id:12,title:'位于福建省南平市松溪县的森林资源资产拍卖补充公告（变更项目名称的公告）',type:'other',category:'产权交易',issuer:'拟流转方：松溪县森林资源监测中心',bidder:'—',amount:'—',date:'2026-12-15',subtype:'补充公告',url:'https://ggzy.np.gov.cn/sx/gycqjy/012003/20261215/956396e9-49f5-4367-a22a-b5280afa9278.html'},
+{id:13,title:'松溪县茶平乡官路村标准化茶叶加工厂房建设项目',type:'tender',category:'工程建设',issuer:'松溪县茶平乡官路村民委员会',bidder:'—',amount:'最高限价1,669,529元',date:'2026-12-11',subtype:'邀请招标',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013001/20261211/af85b39e-e674-4e44-b725-f105e750a7e5.html'},
+{id:14,title:'松溪县公共供水管网漏损治理项目工程监测服务竞争性磋商公告',type:'tender',category:'政府采购',issuer:'松溪县住房和城乡建设局',bidder:'—',amount:'预算及最高限价50.5822万元',date:'2026-12-10',subtype:'竞争性磋商',url:'https://ggzy.np.gov.cn/sx/zfjzcg/009001/20261210/FJS-2001551202612106153427.html'},
+{id:15,title:'松溪县城区排水管网提质增效工程可行性研究报告、初步设计及概算编制结果公告（采购包1）',type:'win',category:'政府采购',issuer:'松溪县住房和城乡建设局',bidder:'中城科泽工程设计集团有限责任公司',amount:'88.00万元',date:'2026-12-10',subtype:'成交结果',url:'https://ggzy.np.gov.cn/sx/zfjzcg/009003/20261210/FJS-2001553202612103650994.html'},
+{id:16,title:'位于福建省南平市松溪县的森林资源资产拍卖公告',type:'tender',category:'产权交易',issuer:'拟流转方：南平市松溪县林业局',bidder:'—',amount:'竞买保证金100万元',date:'2026-12-10',subtype:'公开拍卖',url:'https://ggzy.np.gov.cn/sx/gycqjy/012002/20261210/505b94c3-0ff6-420e-8d24-e62ac49a2e3c.html'},
+{id:17,title:'松溪县总工会店面招租 流标公告',type:'other',category:'产权交易',issuer:'松溪县总工会',bidder:'—',amount:'—',date:'2026-12-10',subtype:'流标公告',url:'https://ggzy.np.gov.cn/sx/gycqjy/012002/20261210/bcfd2ca7-7c17-4dd1-b2de-3804feeb2b81.html'},
+{id:18,title:'松溪县前坑水库安全鉴定、项建、可研及除险加固勘察设计项目中标公示',type:'win',category:'工程建设',issuer:'松溪县兴禹水利水电开发有限公司',bidder:'福建省水投勘测设计有限公司',amount:'25.40万元',date:'2026-12-09',subtype:'中标公示',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013005/20261209/d41a55e5-55ae-44d7-b402-520845800bdf.html'},
+{id:19,title:'松溪县主城区污水治理建设项目——大布至新城污水主管网工程（勘察、设计）合同公示',type:'contract',category:'工程建设',issuer:'松溪县城市建设综合开发公司',bidder:'中城科泽工程设计集团有限责任公司',amount:'—',date:'2026-12-09',subtype:'合同公示',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013007/20261209/791f88f3-44f0-4a0c-97dd-c499d21fedf5.html'},
+{id:20,title:'松溪县城东全民健身中心项目（勘察、设计）合同公示',type:'contract',category:'工程建设',issuer:'福建松溪开发区经营管理有限公司',bidder:'中城科泽工程设计集团有限责任公司',amount:'—',date:'2026-12-09',subtype:'合同公示',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013007/20261209/55f022ff-5e65-43b9-b64a-d954aae89b53.html'},
+{id:21,title:'松溪县综治中心建设项目（勘察、设计）合同公示',type:'contract',category:'工程建设',issuer:'松溪县城市建设综合开发公司',bidder:'中城科泽工程设计集团有限责任公司',amount:'—',date:'2026-12-09',subtype:'合同公示',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013007/20261209/a23da5d2-079c-4ef2-ab7a-cf173f7da620.html'},
+{id:22,title:'郑墩镇基础配套设施提升项目-梅口村环村路栈道修复工程合同公示',type:'contract',category:'工程建设',issuer:'松溪县郑墩镇人民政府',bidder:'福建省松溪县玖宇建设有限公司',amount:'—',date:'2026-12-09',subtype:'合同公示',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013007/20261209/09295fcb-ca80-49e6-ab94-d86276b229e7.html'},
+{id:23,title:'县城投运营公司国有资产沿街店面招租中标结果公示',type:'win',category:'产权交易',issuer:'松溪县城市资产投资运营有限公司',bidder:'沈美玉、邓乾有、沈邵文等13个中标主体',amount:'合计57.952万元/年（13处）',date:'2026-12-09',subtype:'公开招租',url:'https://ggzy.np.gov.cn/sx/gycqjy/012004/20261209/6be4a0b4-1b11-4c26-9510-24ac196244cc.html'},
+{id:24,title:'松溪县乡镇生活污水管网建设工程(茶平乡)中标候选人公示',type:'win',category:'工程建设',issuer:'松溪县茶平乡人民政府',bidder:'福建省昊盛建设工程有限公司',amount:'175.2984万元',date:'2026-12-08',subtype:'中标候选人公示',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013004/20261208/96d68a88-9c97-477b-aebf-c037b1a5bf0f.html'},
+{id:25,title:'松溪县乡镇生活污水管网建设工程(旧县乡)中标候选人公示',type:'win',category:'工程建设',issuer:'松溪县旧县乡人民政府',bidder:'福建省钢楷建筑工程有限公司',amount:'190.9002万元',date:'2026-12-08',subtype:'中标候选人公示',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013004/20261208/ea1ae99a-8ab9-44dd-a406-ec49c421e258.html'},
+{id:26,title:'松溪县乡镇生活污水管网建设工程(茶平乡)中标公示',type:'win',category:'工程建设',issuer:'松溪县茶平乡人民政府',bidder:'福建省昊盛建设工程有限公司',amount:'175.2984万元',date:'2026-12-08',subtype:'中标结果',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013005/20261208/517b5683-93ed-46b2-bb2c-f7146c1faeb8.html'},
+{id:27,title:'松溪县乡镇生活污水管网建设工程(旧县乡)中标公示',type:'win',category:'工程建设',issuer:'松溪县旧县乡人民政府',bidder:'福建省钢楷建筑工程有限公司',amount:'190.9002万元',date:'2026-12-08',subtype:'中标结果',url:'https://ggzy.np.gov.cn/sx/qyzbxx/013005/20261208/29a00c39-33ec-4876-b645-7a8fe7dbeae8.html'},
+{id:28,title:'松溪县总医院县直三家医院Pacs系统升级改造项目单一来源公告',type:'tender',category:'政府采购',issuer:'松溪县总医院',bidder:'—',amount:'预算及最高限价125.00万元',date:'2026-12-07',subtype:'单一来源',url:'https://ggzy.np.gov.cn/sx/zfjzcg/009001/20261207/FJS-2001551202612076459223.html'}
+];
+const ccgpDuplicates = [
+{title:'松溪县总医院县直三家医院Pacs系统升级改造项目结果公告（采购包1）',date:'2026-12-16',type:'成交公告',url:'http://www.ccgp.gov.cn/cggg/dfgg/cjgg/202612/t20261216_27886915.htm'},
+{title:'松溪县中医院医疗设备购置项目(二次)结果更正公告（第一次）',date:'2026-12-15',type:'更正公告',url:'http://www.ccgp.gov.cn/cggg/dfgg/gzgg/202612/t20261215_27883149.htm'},
+{title:'松溪县城区排水管网提质增效工程可行性研究报告、初步设计及概算编制结果公告（采购包1）',date:'2026-12-10',type:'成交公告',url:'http://www.ccgp.gov.cn/cggg/dfgg/cjgg/202612/t20261210_27856090.htm'},
+{title:'松溪县公共供水管网漏损治理项目工程监测服务竞争性磋商公告',date:'2026-12-10',type:'采购公告',url:'http://www.ccgp.gov.cn/cggg/dfgg/jzxcs/202612/t20261210_27855269.htm'}
+];
+const categories = [{key:'all',label:'全部项目'},{key:'tender',label:'招标公告'},{key:'win',label:'中标结果'},{key:'contract',label:'合同备案'},{key:'other',label:'其他公告'}];
+const areaConfig = {
+all:{title:'全部数据（12月7日—17日）',filter:()=>true},
+thisweek:{title:'本周数据（12月14日—17日）',filter:r=>r.date>='2026-12-14'&&r.date<='2026-12-17'},
+lastweek:{title:'上周数据（12月7日—13日）',filter:r=>r.date>='2026-12-07'&&r.date<='2026-12-13'}
+};
+const state = {all:'all',thisweek:'all',lastweek:'all'};
+const typeLabels = {tender:'招标公告',win:'中标结果',contract:'合同备案',other:'其他公告'};
+function esc(value){return String(value).replace(/[&<>'"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));}
+function projectCell(r){return '<td class="project-name"><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+'</a></td>';}
+function typeCell(r){const tagClass=r.type==='other'&&r.subtype==='结果更正'?'tag-correction':'tag-'+r.type;const label=r.type==='other'?r.subtype:typeLabels[r.type];return '<td><span class="tag '+tagClass+'">'+esc(label)+'</span></td>';}
+function sourceCell(){return '<td><span class="source-tag s-fjzfcg">福建政府采购</span></td>';}
+function amountCell(r){return '<td class="money">'+esc(r.amount)+'</td>';}
+function bidderCell(r){return '<td class="bidder">'+esc(r.bidder)+'</td>';}
+function rowsFor(list,cat){
+return list.map((r,i)=>{
+const cells=['<td>'+(i+1)+'</td>',projectCell(r)];
+if(cat==='all')cells.push(typeCell(r),'<td class="category-text">'+esc(r.category)+'</td>','<td class="issuer">'+esc(r.issuer)+'</td>',bidderCell(r),amountCell(r));
+if(cat==='tender')cells.push('<td><span class="subtype" style="margin-left:0">'+esc(r.subtype)+'</span></td>','<td class="category-text">'+esc(r.category)+'</td>','<td class="issuer">'+esc(r.issuer)+'</td>',amountCell(r));
+if(cat==='win')cells.push('<td class="category-text">'+esc(r.category)+'</td>','<td class="issuer">'+esc(r.issuer)+'</td>',bidderCell(r),amountCell(r));
+if(cat==='contract')cells.push('<td class="category-text">'+esc(r.category)+'</td>','<td class="issuer">'+esc(r.issuer)+'</td>',bidderCell(r),amountCell(r));
+if(cat==='other')cells.push(typeCell(r),'<td class="issuer">'+esc(r.issuer)+'</td>');
+cells.push('<td class="date-text">'+esc(r.date)+'</td>',sourceCell());
+return '<tr>'+cells.join('')+'</tr>';
+}).join('');
 }
-
-function switchSubTab(area,sub,e){
-var subtabs=document.getElementById('subtabs-'+area);
-subtabs.querySelectorAll('.sub-tab').forEach(function(t){t.classList.remove('active')});
-e.target.classList.add('active');
-['all','tender','win','other'].forEach(function(s){
-var el=document.getElementById(area+'-'+s);
-if(el)el.classList.add('hidden');
-});
-var target=document.getElementById(area+'-'+sub);
-if(target)target.classList.remove('hidden');
+function headerFor(cat){
+const headers={all:['#','项目名称','类型','类别','招标人/采购人','中标人/成交供应商','金额','日期','数据来源'],tender:['#','项目名称','招标方式','类别','招标人/采购人','金额','日期','数据来源'],win:['#','项目名称','类别','招标人/采购人','中标人/成交供应商','金额','日期','数据来源'],contract:['#','项目名称','类别','招标人','中标人','金额','日期','数据来源'],other:['#','项目名称','类型','招标人/采购人','日期','数据来源']};
+return '<thead><tr>'+headers[cat].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead>';
 }
-
-function filterStat(type){
-var areaTab=document.querySelectorAll('.area-tab')[0];
-areaTab.click();
-setTimeout(function(){
-var subtabs=document.querySelectorAll('#subtabs-all .sub-tab');
-subtabs.forEach(function(t){t.classList.remove('active')});
-document.querySelectorAll('#area-all .table-wrap').forEach(function(w){w.classList.add('hidden')});
-var map={'all':0,'tender':1,'win':2,'other':3};
-var idx=map[type];
-if(idx!==undefined&&subtabs[idx]){
-subtabs[idx].classList.add('active');
-var subKey=['all','tender','win','other'][idx];
-var target=document.getElementById('all-'+subKey);
-if(target)target.classList.remove('hidden');
+function renderTable(area){
+const cat=state[area],list=records.filter(areaConfig[area].filter).filter(r=>cat==='all'||r.type===cat);
+const body=list.length?rowsFor(list,cat):'<tr><td class="empty-row" colspan="10">该分类暂无数据</td></tr>';
+document.getElementById('table-'+area).innerHTML='<table>'+headerFor(cat)+'<tbody>'+body+'</tbody></table>';
+document.querySelectorAll('#subtabs-'+area+' .sub-tab').forEach(el=>el.classList.toggle('active',el.dataset.cat===cat));
 }
-},50);
+function initArea(area){
+const areaRecords=records.filter(areaConfig[area].filter);
+document.getElementById('title-'+area).textContent=areaConfig[area].title;
+document.getElementById('badge-'+area).textContent=areaRecords.length;
+document.getElementById('subtabs-'+area).innerHTML=categories.map(c=>{const n=c.key==='all'?areaRecords.length:areaRecords.filter(r=>r.type===c.key).length;return '<div class="sub-tab'+(c.key==='all'?' active':'')+'" data-cat="'+c.key+'" onclick="switchSubTab(\''+area+'\',\''+c.key+'\')">'+c.label+' <span class="tab-count">'+n+'</span></div>';}).join('');
+renderTable(area);
 }
-
-function togglePlatform(id){
-document.getElementById(id).classList.toggle('expanded');
+function switchArea(area){Object.keys(areaConfig).forEach(key=>document.getElementById('area-'+key).classList.toggle('hidden',key!==area));document.querySelectorAll('[data-area-tab]').forEach(el=>el.classList.toggle('active',el.dataset.areaTab===area));window.scrollTo({top:document.querySelector('.area-tabs').offsetTop-12,behavior:'smooth'});}
+function switchSubTab(area,cat){state[area]=cat;renderTable(area);}
+function filterStat(cat){switchArea('all');switchSubTab('all',cat);}
+function togglePlatform(id){document.getElementById(id).classList.toggle('expanded');}
+function initPlatforms(){
+document.getElementById('platform-fj-table').innerHTML='<table class="platform-table"><thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>日期</th></tr></thead><tbody>'+records.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+projectCell(r)+'<td>'+esc(r.type==='other'?r.subtype:typeLabels[r.type])+'</td><td class="date-text">'+r.date+'</td></tr>').join('')+'</tbody></table>';
+document.getElementById('platform-ccgp-table').innerHTML='<table class="platform-table"><thead><tr><th>#</th><th>项目名称</th><th>类型</th><th>日期</th></tr></thead><tbody>'+ccgpDuplicates.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+projectCell(r)+'<td>'+esc(r.type)+'</td><td class="date-text">'+r.date+'</td></tr>').join('')+'</tbody></table>';
 }
+Object.keys(areaConfig).forEach(initArea);initPlatforms();
 </script>
 </body>
 </html>
